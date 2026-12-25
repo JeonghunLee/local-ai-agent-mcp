@@ -10,10 +10,10 @@
 <link href="../index.html" rel="prev"/>
 <link href="automation-design.html" rel="next"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>System Design - AI Agent with MCP</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
@@ -22,7 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -766,6 +766,11 @@
 <article class="md-content__inner md-typeset">
 <h1 id="system-design">System Design</h1>
 <p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">System Design</p>
+<p>AI Agent, MCP, GitHub, 자동화의 상위 구조와 역할 분리 정리.
+<a href="automation-design.html">Automation Design</a> · <a href="../mcp/mcp_gateway.html">MCP Gateway</a></p>
+</div>
 <h2 id="scope">Scope</h2>
 <p><br/></p>
 <ul>
@@ -904,7 +909,9 @@
     subgraph GitHubRemote["GitHub Remote"]
         Issue["GitHub Issue"]
         Label{"Issue Label"}
-        GitHubActions["GitHub Actions&lt;br/&gt;CI/CD"]
+        CTWorkflow["GitHub Actions CT&lt;br/&gt;test_request_local.yaml"]
+        PagesWorkflow["GitHub Actions CI/CD&lt;br/&gt;github_pages.yaml"]
+        Hosted["GitHub-hosted Runner&lt;br/&gt;ubuntu-latest"]
     end
 
     subgraph Automation["Automation"]
@@ -920,17 +927,24 @@
     MCPGateway --&gt; GitHubMCP --&gt; Issue
 
     Issue --&gt; Label
-    Label --&gt;|test-request-runner| SelfHosted
+    Label --&gt;|test-request-runner| CTWorkflow --&gt; SelfHosted
     Label --&gt;|test-request-direct| Jenkins
     SelfHosted --&gt; CT
     Jenkins --&gt; CT
 
-    GitHubActions --&gt; SelfHosted</code></pre>
+    PagesWorkflow --&gt; Hosted
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class User,Issue entry
+    class CT result
+    class LocalMCP focus</code></pre>
 <p>The system-level CT flow is selected by the GitHub Issue label:</p>
 <ul>
-<li><code>test-request-runner</code> routes CT to the GitHub self-hosted runner.</li>
+<li><code>test-request-runner</code> routes CT through GitHub Actions to the self-hosted runner.</li>
 <li><code>test-request-direct</code> routes CT to Jenkins.</li>
-<li>GitHub Actions handles CI/CD jobs through the self-hosted runner.</li>
+<li>GitHub Actions CI/CD (tag push or manual run) uses a GitHub-hosted <code>ubuntu-latest</code> runner, separate from CT.</li>
 </ul>
 <p>Workflow scripts, execution steps, and result handling are described in <a href="automation-design.html">Automation Design</a>.</p>
 <p><br/></p>
@@ -1100,8 +1114,8 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 </html>

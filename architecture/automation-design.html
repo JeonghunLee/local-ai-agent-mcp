@@ -10,10 +10,10 @@
 <link href="system-design.html" rel="prev"/>
 <link href="../envs/openclaw_wsl2_setup.html" rel="next"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Automation Design - AI Agent with MCP</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
@@ -22,7 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -712,6 +712,11 @@
 <article class="md-content__inner md-typeset">
 <h1 id="automation-design">Automation Design</h1>
 <p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">Automation Design</p>
+<p>GitHub Actions Runner와 Jenkins 기반 CT 자동화 흐름 정리.
+<a href="system-design.html">System Design</a> · <a href="../mcp/mcp_server_local.html">MCP Server-Local</a></p>
+</div>
 <h2 id="scope">Scope</h2>
 <p><br/></p>
 <p>This document describes automation from a <strong>Continuous Testing (CT)</strong> point of view.</p>
@@ -1040,8 +1045,9 @@
 <li><code>LOCAL_TOOLS</code> and <code>LOCAL_HANDLERS</code> are generated from
   that catalog.</li>
 <li>Runner MCP and Direct MCP receive the extension together.</li>
-<li>Third-party tool dependencies are declared once in
-  <code>mcp_requirements.txt</code> and installed by both CT paths.</li>
+<li>Current tools use only the Python standard library.
+  A tool with a third-party package also needs an install
+  step in both CT paths.</li>
 </ul>
 </div>
 <p>The server name determines the execution mode and log prefix, while the actual MCP runtime and tools remain shared.</p>
@@ -1102,8 +1108,8 @@
 <ul>
 <li><code>github_pages.yaml</code> is the current GitHub CI/CD workflow and is separate from Issue-based CT. Its current job uses <code>ubuntu-latest</code>, not the <code>local-dev</code> self-hosted runner.</li>
 <li><code>test_request_local.yaml</code> is the GitHub Actions CT workflow and explicitly uses the <code>local-dev</code> self-hosted runner.</li>
-<li>The current <code>Jenkinsfile</code> passes <code>local-direct</code> to <code>make_test_result.py</code>, while the script accepts only <code>github-actions</code> or <code>jenkins</code>. The Jenkins argument must be changed to <code>jenkins</code> for the direct result-rendering step to complete.</li>
-<li>Several handlers in <code>toolsets.py</code> are currently stubs; the ping handlers execute subprocess-based smoke tests, while flash and log handlers return placeholder results.</li>
+<li><code>Jenkinsfile</code> passes <code>jenkins</code> to <code>make_test_result.py</code>, which accepts only <code>github-actions</code> or <code>jenkins</code>.</li>
+<li>In <code>toolsets.py</code>, <code>build_tool</code> and the <code>test_ping_*</code> handlers run <code>ping</code>; <code>flash_tool</code> and the log handlers return fixed results.</li>
 </ul>
 <p><br/></p>
 <hr/>
@@ -1188,8 +1194,8 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 </html>

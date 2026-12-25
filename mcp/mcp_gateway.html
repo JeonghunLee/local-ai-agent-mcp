@@ -10,10 +10,10 @@
 <link href="../agents/ollama.html" rel="prev"/>
 <link href="mcp_server_github.html" rel="next"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Overview - AI Agent with MCP</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
@@ -22,7 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -748,6 +748,11 @@
 <article class="md-content__inner md-typeset">
 <h1 id="mcp-gateway">MCP Gateway</h1>
 <p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">MCP Gateway</p>
+<p>GitHub Issue와 AI Agent 두 Trigger의 MCP 연결 경로와 Tool routing 정리.
+<a href="mcp_server_local.html">MCP Server-Local</a> · <a href="mcp_server_github.html">MCP Server-GitHub</a></p>
+</div>
 <h2 id="overview">Overview</h2>
 <p><br/></p>
 <p>The MCP-based system has two trigger paths.</p>
@@ -832,8 +837,9 @@
   the shared catalog.</li>
 <li>Runner MCP and Direct MCP therefore expose the same
   extended TEST tools without duplicated implementations.</li>
-<li>Third-party packages required by a new tool are added to
-  <code>mcp_requirements.txt</code> for both CT paths.</li>
+<li>Current tools use only the Python standard library.
+  A tool with a third-party package also needs an install
+  step in both CT paths.</li>
 </ul>
 </div>
 <p><br/></p>
@@ -889,11 +895,6 @@
 <td>Shared MCP</td>
 <td><code>mcp/server_local/toolsets.py</code></td>
 <td>Setup, Test, and Log tools</td>
-</tr>
-<tr>
-<td>MCP Dependencies</td>
-<td><code>mcp_requirements.txt</code></td>
-<td>shared Python packages for both CT paths</td>
 </tr>
 <tr>
 <td>AI Agent</td>
@@ -1023,7 +1024,7 @@
 <tr>
 <td><a href="mcp_server_local.html">MCP Server-Local</a></td>
 <td>Local</td>
-<td><code>build_tool</code>, <code>flash_tool</code>, <code>do_test_*</code>, <code>log_analyzer</code>, <code>test_result</code></td>
+<td><code>check_version</code>, <code>setup_python</code>, <code>build_tool</code>, <code>flash_tool</code>, <code>test_ping_*</code>, <code>get_serial_log</code>, <code>log_analyzer</code>, <code>log_snapshot</code></td>
 </tr>
 <tr>
 <td><a href="mcp_server_github.html">MCP Server-GitHub</a></td>
@@ -1055,21 +1056,21 @@
 <table>
 <thead>
 <tr>
-<th>Tool Prefix</th>
+<th>Tool</th>
 <th>Target Server</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>build_*</code>, <code>flash_*</code>, <code>do_test_*</code></td>
+<td><code>check_version</code>, <code>setup_python</code>, <code>build_tool</code>, <code>flash_tool</code></td>
 <td>Local MCP Server</td>
 </tr>
 <tr>
-<td><code>uart_capture</code>, <code>qemu_spawn</code>, <code>reg_dump</code>, <code>file_read</code></td>
+<td><code>test_ping_00</code>, <code>test_ping_11</code>, <code>test_ping_22</code></td>
 <td>Local MCP Server</td>
 </tr>
 <tr>
-<td><code>log_analyzer</code>, <code>test_result</code></td>
+<td><code>get_serial_log</code>, <code>log_analyzer</code>, <code>log_snapshot</code></td>
 <td>Local MCP Server</td>
 </tr>
 <tr>
@@ -1132,12 +1133,12 @@
 <tbody>
 <tr>
 <td>Local AI</td>
-<td><code>build_tool</code>, <code>flash_tool</code>, <code>do_test_*</code></td>
+<td><code>build_tool</code>, <code>flash_tool</code>, <code>test_ping_*</code></td>
 <td>Gateway -&gt; Local MCP Server</td>
 </tr>
 <tr>
 <td>Sub AI</td>
-<td><code>log_analyzer</code>, <code>test_result</code></td>
+<td><code>get_serial_log</code>, <code>log_analyzer</code>, <code>log_snapshot</code></td>
 <td>Gateway -&gt; Local MCP Server</td>
 </tr>
 <tr>
@@ -1268,8 +1269,8 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 </html>

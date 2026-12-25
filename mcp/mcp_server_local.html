@@ -9,10 +9,10 @@
 <meta content="Jeonghun Lee" name="author"/>
 <link href="mcp_server_github.html" rel="prev"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>MCP Server-Local - AI Agent with MCP</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
@@ -21,7 +21,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -755,6 +755,11 @@
 <article class="md-content__inner md-typeset">
 <h1 id="local-mcp-server">Local MCP Server</h1>
 <p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">Local MCP Server</p>
+<p>Local MCP Server의 구조, 설정, direct / runner 실행 흐름 정리.
+<a href="mcp_gateway.html">MCP Gateway</a> · <a href="../architecture/automation-design.html">Automation Design</a></p>
+</div>
 <p><img alt="VS Code Extension -&gt; MCP Servers" src="../imgs/mcp_server_local_00.png"/></p>
 <h2 id="overview">Overview</h2>
 <p><br/></p>
@@ -791,8 +796,8 @@
 <tbody>
 <tr>
 <td><code>direct</code></td>
-<td>started directly by a VS Code MCP client</td>
-<td>local development, direct MCP test</td>
+<td>started by a VS Code MCP client, or by Jenkins through the Python Bridge</td>
+<td>local development, direct MCP test, Jenkins CT</td>
 </tr>
 <tr>
 <td><code>runner</code></td>
@@ -889,8 +894,9 @@
   start an additional MCP Server.</li>
 <li>Keep the module path in <code>args</code> aligned with the intended
   MCP Server entrypoint.</li>
-<li>Add third-party Shared TEST Tool packages to
-  <code>mcp_requirements.txt</code> before starting VS Code.</li>
+<li>Shared TEST Tools use only the Python standard library.
+  Install any added third-party package in the Python
+  environment that starts the server.</li>
 </ul>
 </div>
 <p><br/></p>
@@ -973,8 +979,16 @@
     E --&gt; F["mcp-server-local-runner"]
     F --&gt; G["selected tools"]
     G --&gt; I["results/logs/mcp/server_local&lt;br/&gt;results/*.json"]
-    I --&gt; C["GitHub MCP Server"]
-    C --&gt; H["Comment result on issue"]</code></pre>
+    I --&gt; C["Result Bridge&lt;br/&gt;mcp.scripts.make_test_result"]
+    C --&gt; S["actions/github-script"]
+    S --&gt; H["Comment result on issue"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class I,H result
+    class F focus</code></pre>
 <p><br/></p>
 <hr/>
 <h2 id="flow-decision">Flow Decision</h2>
@@ -1112,6 +1126,7 @@
 <li><code>check_version</code></li>
 <li><code>setup_python</code></li>
 <li><code>flash_tool</code></li>
+<li><code>build_tool</code></li>
 <li><code>test_ping_00</code></li>
 <li><code>test_ping_11</code></li>
 <li><code>test_ping_22</code></li>
@@ -1162,7 +1177,8 @@
 <p><br/></p>
 <p>The current implementation is still closer to a test-focused local harness.</p>
 <ul>
-<li>some tools are stubs</li>
+<li><code>build_tool</code> runs <code>ping</code> instead of a build</li>
+<li><code>flash_tool</code> and the log tools return fixed results</li>
 <li>log file naming is tool-name based, not timestamp based</li>
 <li>Issue comment formatting is handled by the workflow script</li>
 <li>Issue-based flow depends on self-hosted runner availability</li>
@@ -1243,8 +1259,8 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 </html>
