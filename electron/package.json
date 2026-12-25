@@ -1,0 +1,32 @@
+{
+  "name": "local-ai-agent-mcp-docs",
+  "productName": "AI Agent with MCP Docs",
+  "version": "0.1.0",
+  "description": "Desktop viewer for the local-ai-agent-mcp documentation",
+  "author": "Jeonghun Lee",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.jeonghunlee.local-ai-agent-mcp-docs",
+    "files": [
+      "main.js",
+      "site/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Documentation"
+    }
+  }
+}

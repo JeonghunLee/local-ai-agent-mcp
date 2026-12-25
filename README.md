@@ -35,19 +35,27 @@ flowchart LR
 
 ## Setup Python Envs
 
-Run in Windows PowerShell:
+In VS Code, run the Task `Setup: Python Venv`. It works on Windows and Linux, and the `Mkdocs` Tasks use the `.venv` it creates.
+
+To set it up in a terminal instead:
+
+**Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-If script execution is blocked, run this first, then activate again:
+**Linux / WSL2**
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
 ```
+
+`.venv` is specific to one OS. Use separate clones for Windows and WSL2.
+
+To package the documentation as a desktop app, install Node.js and run the Task `Package : Mkdocs to Electron`. It creates a portable `.exe` on Windows or an AppImage on Linux in `electron/dist/`.
 
 ## Documentation
 

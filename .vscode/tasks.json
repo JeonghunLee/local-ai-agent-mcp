@@ -1,89 +1,135 @@
 {
     "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
     "tasks": [
         {
-            "label": "VENV Mkdoc: Serve Local 8000",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Setup: Python Venv",
+            "type": "process",
+            "command": "/bin/sh",
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve }"
+                "-c",
+                "python3 -m venv .venv && ./.venv/bin/python -m pip install -r requirements.txt"
             ],
+            "windows": {
+                "command": "powershell",
+                "args": [
+                    "-NoProfile",
+                    "-Command",
+                    "python -m venv .venv; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & '.\\.venv\\Scripts\\python.exe' -m pip install -r requirements.txt; exit $LASTEXITCODE"
+                ]
+            },
+            "problemMatcher": []
         },
         {
-            "label": "VENV Mkdoc: Serve Local 8080",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Mkdocs: Serve Local 8000",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 127.0.0.1:8080 }"
+                "-m",
+                "mkdocs",
+                "serve"
             ],
-        },           
-        {
-            "label": "VENV Mkdoc: Serve Remote 8000",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 0.0.0.0:8000 }"
-            ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
         },
         {
-            "label": "VENV Mkdoc: Serve Remote 8080",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Mkdocs: Serve Local 8081",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs serve -a 0.0.0.0:8080 }"
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "127.0.0.1:8081"
             ],
-        },          
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
+        },
         {
-            "label": "VENV Mkdoc: Build",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Mkdocs: Serve Remote 8000",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs build  }"
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "0.0.0.0:8000"
             ],
-        },       
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
+        },
         {
-            "label": "VENV Mkdoc: Build Strict",
-            "type": "shell",
-            "command": "powershell",
+            "label": "Mkdocs: Serve Remote 8081",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
             "args": [
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-Command",
-                "& { .\\.venv\\Scripts\\Activate.ps1; mkdocs build --strict }"
+                "-m",
+                "mkdocs",
+                "serve",
+                "-a",
+                "0.0.0.0:8081"
             ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Mkdocs: Build",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": [
+                "-m",
+                "mkdocs",
+                "build"
+            ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Mkdocs: Build Strict",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": [
+                "-m",
+                "mkdocs",
+                "build",
+                "--strict"
+            ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
         },
         {
             "label": "Package : Mkdocs to Electron",
-            "type": "shell",
-            "command": "powershell",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
             "args": [
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}/electron_package.ps1"
+                "${workspaceFolder}/electron/package.py"
             ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
             "group": "build",
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"
             },
             "problemMatcher": []
-        },   
+        },
         {
             "label": "Git: Show Local Config",
             "type": "shell",
@@ -95,7 +141,6 @@
             "type": "shell",
             "command": "git remote -v",
             "problemMatcher": []
-        },                
-                    
+        }
     ]
 }

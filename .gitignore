@@ -21,3 +21,16 @@ results/
 #
 actions-runner/*
 actions-runner
+
+#
+# Python venv and MkDocs output
+#
+.venv/
+site/
+
+#
+# Electron package output
+#
+electron/site/
+electron/node_modules/
+electron/dist/
