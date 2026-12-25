@@ -33,6 +33,22 @@ flowchart LR
 | [CLAUDE.md](CLAUDE.md) | Imports `AGENTS.md` for Claude Code; do not add rules |
 | [RULE_MKDOCS.md](RULE_MKDOCS.md) | Writing rules for pages under `docs/` |
 
+## Setup Python Envs
+
+Run in Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+If script execution is blocked, run this first, then activate again:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+```
+
 ## Documentation
 
 Details are in [docs/](docs/index.md).
