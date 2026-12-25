@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "System Design"
+    AI Agent, MCP, GitHub, 자동화의 상위 구조와 역할 분리 정리.
+    [Automation Design](automation-design.md) · [MCP Gateway](../mcp/mcp_gateway.md)
+
 ## Scope
 
 <br/>
@@ -163,7 +167,9 @@ flowchart TD
     subgraph GitHubRemote["GitHub Remote"]
         Issue["GitHub Issue"]
         Label{"Issue Label"}
-        GitHubActions["GitHub Actions<br/>CI/CD"]
+        CTWorkflow["GitHub Actions CT<br/>test_request_local.yaml"]
+        PagesWorkflow["GitHub Actions CI/CD<br/>github_pages.yaml"]
+        Hosted["GitHub-hosted Runner<br/>ubuntu-latest"]
     end
 
     subgraph Automation["Automation"]
@@ -179,19 +185,26 @@ flowchart TD
     MCPGateway --> GitHubMCP --> Issue
 
     Issue --> Label
-    Label -->|test-request-runner| SelfHosted
+    Label -->|test-request-runner| CTWorkflow --> SelfHosted
     Label -->|test-request-direct| Jenkins
     SelfHosted --> CT
     Jenkins --> CT
 
-    GitHubActions --> SelfHosted
+    PagesWorkflow --> Hosted
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class User,Issue entry
+    class CT result
+    class LocalMCP focus
 ```
 
 The system-level CT flow is selected by the GitHub Issue label:
 
-- `test-request-runner` routes CT to the GitHub self-hosted runner.
+- `test-request-runner` routes CT through GitHub Actions to the self-hosted runner.
 - `test-request-direct` routes CT to Jenkins.
-- GitHub Actions handles CI/CD jobs through the self-hosted runner.
+- GitHub Actions CI/CD (tag push or manual run) uses a GitHub-hosted `ubuntu-latest` runner, separate from CT.
 
 Workflow scripts, execution steps, and result handling are described in [Automation Design](automation-design.md).
 

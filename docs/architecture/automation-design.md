@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "Automation Design"
+    GitHub Actions Runner와 Jenkins 기반 CT 자동화 흐름 정리.
+    [System Design](system-design.md) · [MCP Server-Local](../mcp/mcp_server_local.md)
+
 ## Scope
 
 <br/>
@@ -309,8 +313,9 @@ The two entrypoints share the same implementation:
     * `LOCAL_TOOLS` and `LOCAL_HANDLERS` are generated from
       that catalog.
     * Runner MCP and Direct MCP receive the extension together.
-    * Third-party tool dependencies are declared once in
-      `mcp_requirements.txt` and installed by both CT paths.
+    * Current tools use only the Python standard library.
+      A tool with a third-party package also needs an install
+      step in both CT paths.
 
 The server name determines the execution mode and log prefix, while the actual MCP runtime and tools remain shared.
 
@@ -353,8 +358,8 @@ TEST request
 
 - `github_pages.yaml` is the current GitHub CI/CD workflow and is separate from Issue-based CT. Its current job uses `ubuntu-latest`, not the `local-dev` self-hosted runner.
 - `test_request_local.yaml` is the GitHub Actions CT workflow and explicitly uses the `local-dev` self-hosted runner.
-- The current `Jenkinsfile` passes `local-direct` to `make_test_result.py`, while the script accepts only `github-actions` or `jenkins`. The Jenkins argument must be changed to `jenkins` for the direct result-rendering step to complete.
-- Several handlers in `toolsets.py` are currently stubs; the ping handlers execute subprocess-based smoke tests, while flash and log handlers return placeholder results.
+- `Jenkinsfile` passes `jenkins` to `make_test_result.py`, which accepts only `github-actions` or `jenkins`.
+- In `toolsets.py`, `build_tool` and the `test_ping_*` handlers run `ping`; `flash_tool` and the log handlers return fixed results.
 
 <br/>
 

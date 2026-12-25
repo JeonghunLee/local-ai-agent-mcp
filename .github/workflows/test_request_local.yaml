@@ -49,10 +49,11 @@ jobs:
         shell: powershell
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           python -m mcp.scripts.run_test_request `
             --issue-number "${{ github.event.issue.number }}" `
-            --issue-title "${{ github.event.issue.title }}" `
+            --issue-title "$env:ISSUE_TITLE" `
             --issue-body "$env:ISSUE_BODY" `
             --expected-runner "local-dev"
 

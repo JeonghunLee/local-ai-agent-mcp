@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "Local MCP Server"
+    Local MCP Server의 구조, 설정, direct / runner 실행 흐름 정리.
+    [MCP Gateway](mcp_gateway.md) · [Automation Design](../architecture/automation-design.md)
+
 ![VS Code Extension -> MCP Servers](../imgs/mcp_server_local_00.png)
 
 ## Overview
@@ -37,7 +41,7 @@ The key difference is the startup path, not the codebase.
 
 | Mode | Start | Main Context |
 |------|------|--------------|
-| `direct` | started directly by a VS Code MCP client | local development, direct MCP test |
+| `direct` | started by a VS Code MCP client, or by Jenkins through the Python Bridge | local development, direct MCP test, Jenkins CT |
 | `runner` | started through the GitHub Actions Issue flow on a self-hosted runner | GitHub Issue based automated test |
 
 !!! note "Local MCP Server Configuration Entry"
@@ -110,8 +114,9 @@ flowchart TD
       start an additional MCP Server.
     * Keep the module path in `args` aligned with the intended
       MCP Server entrypoint.
-    * Add third-party Shared TEST Tool packages to
-      `mcp_requirements.txt` before starting VS Code.
+    * Shared TEST Tools use only the Python standard library.
+      Install any added third-party package in the Python
+      environment that starts the server.
 
 <br/>
 
@@ -223,8 +228,16 @@ flowchart TD
     E --> F["mcp-server-local-runner"]
     F --> G["selected tools"]
     G --> I["results/logs/mcp/server_local<br/>results/*.json"]
-    I --> C["GitHub MCP Server"]
-    C --> H["Comment result on issue"]
+    I --> C["Result Bridge<br/>mcp.scripts.make_test_result"]
+    C --> S["actions/github-script"]
+    S --> H["Comment result on issue"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class I,H result
+    class F focus
 ```
 
 <br/>
@@ -397,6 +410,7 @@ Example tools:
 - `check_version`
 - `setup_python`
 - `flash_tool`
+- `build_tool`
 - `test_ping_00`
 - `test_ping_11`
 - `test_ping_22`
@@ -458,7 +472,8 @@ The workflow uploads this file as an artifact and then formats it into an Issue 
 
 The current implementation is still closer to a test-focused local harness.
 
-- some tools are stubs
+- `build_tool` runs `ping` instead of a build
+- `flash_tool` and the log tools return fixed results
 - log file naming is tool-name based, not timestamp based
 - Issue comment formatting is handled by the workflow script
 - Issue-based flow depends on self-hosted runner availability

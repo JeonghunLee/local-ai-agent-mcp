@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "MCP Gateway"
+    GitHub Issue와 AI Agent 두 Trigger의 MCP 연결 경로와 Tool routing 정리.
+    [MCP Server-Local](mcp_server_local.md) · [MCP Server-GitHub](mcp_server_github.md)
+
 ## Overview
 
 <br/>
@@ -86,8 +90,9 @@ flowchart TD
       the shared catalog.
     * Runner MCP and Direct MCP therefore expose the same
       extended TEST tools without duplicated implementations.
-    * Third-party packages required by a new tool are added to
-      `mcp_requirements.txt` for both CT paths.
+    * Current tools use only the Python standard library.
+      A tool with a third-party package also needs an install
+      step in both CT paths.
 
 <br/>
 
@@ -109,7 +114,6 @@ The two Trigger paths are implemented with the following repository sources.
 | Direct MCP | `mcp/server_local_direct/server.py` | Direct mode MCP entrypoint |
 | Shared MCP | `mcp/server_local/runtime.py` | MCP stdio protocol and logging |
 | Shared MCP | `mcp/server_local/toolsets.py` | Setup, Test, and Log tools |
-| MCP Dependencies | `mcp_requirements.txt` | shared Python packages for both CT paths |
 | AI Agent | `.vscode/mcp.json` | registers MCP Servers with VS Code |
 
 ```text
@@ -232,7 +236,7 @@ Current source execution paths:
 | Component | Location | Role |
 |------|------|------|
 | VS Code MCP Gateway | VS Code internal | MCP Server connection, tool discovery, tool routing |
-| [MCP Server-Local](mcp_server_local.md) | Local | `build_tool`, `flash_tool`, `do_test_*`, `log_analyzer`, `test_result` |
+| [MCP Server-Local](mcp_server_local.md) | Local | `check_version`, `setup_python`, `build_tool`, `flash_tool`, `test_ping_*`, `get_serial_log`, `log_analyzer`, `log_snapshot` |
 | [MCP Server-GitHub](mcp_server_github.md) | Local Process + Remote GitHub API | `pr_*`, `issue_*`, `repo_*`, `workflow_*` |
 
 <br/>
@@ -262,11 +266,11 @@ Notes:
 
 <br/>
 
-| Tool Prefix | Target Server |
+| Tool | Target Server |
 |------|------|
-| `build_*`, `flash_*`, `do_test_*` | Local MCP Server |
-| `uart_capture`, `qemu_spawn`, `reg_dump`, `file_read` | Local MCP Server |
-| `log_analyzer`, `test_result` | Local MCP Server |
+| `check_version`, `setup_python`, `build_tool`, `flash_tool` | Local MCP Server |
+| `test_ping_00`, `test_ping_11`, `test_ping_22` | Local MCP Server |
+| `get_serial_log`, `log_analyzer`, `log_snapshot` | Local MCP Server |
 | `github_*`, `pr_*`, `issue_*`, `repo_*`, `commit_*`, `workflow_*` | GitHub MCP Server |
 
 <br/>
@@ -328,8 +332,8 @@ sequenceDiagram
 
 | Agent | Tool Access Target | Gateway Path |
 |------|------|------|
-| Local AI | `build_tool`, `flash_tool`, `do_test_*` | Gateway -> Local MCP Server |
-| Sub AI | `log_analyzer`, `test_result` | Gateway -> Local MCP Server |
+| Local AI | `build_tool`, `flash_tool`, `test_ping_*` | Gateway -> Local MCP Server |
+| Sub AI | `get_serial_log`, `log_analyzer`, `log_snapshot` | Gateway -> Local MCP Server |
 | Sub AI | `pr_*`, `issue_*`, `workflow_*` | Gateway -> GitHub MCP Server |
 | Main AI | optional, usually code and document focused | optional |
 

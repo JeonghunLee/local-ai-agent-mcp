@@ -227,7 +227,7 @@ pipeline {
             }
             steps {
                 powershell '''
-                    & "${params.PYTHON_EXE}" -m mcp.scripts.run_test_request `
+                    & "$env:PYTHON_EXE" -m mcp.scripts.run_test_request `
                         --issue-number "$env:EFFECTIVE_ISSUE_NUMBER" `
                         --issue-title "$env:EFFECTIVE_ISSUE_TITLE" `
                         --issue-body-file "$env:ISSUE_BODY_FILE" `
@@ -246,11 +246,11 @@ pipeline {
                 powershell '''
                     $resultJson = "results/Github-ISSUE-TR-$env:EFFECTIVE_ISSUE_NUMBER.json"
                     $resultComment = "results/test-request-comment-$env:EFFECTIVE_ISSUE_NUMBER.md"
-                    & "${params.PYTHON_EXE}" -m mcp.scripts.make_test_result `
+                    & "$env:PYTHON_EXE" -m mcp.scripts.make_test_result `
                         --issue-body-file "$env:ISSUE_BODY_FILE" `
                         --result-path "$resultJson" `
                         --output-path "$resultComment" `
-                        --execution-platform "local-direct"
+                        --execution-platform "jenkins"
                 '''
             }
         }

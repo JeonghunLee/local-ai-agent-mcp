@@ -23,7 +23,7 @@ Agent 역할은 고정되어 있으며 아래 순서로 실행된다.
 | 8 | TEST 문서 작성 | Codex (Sub) | 6차 승인 / 수정 |
 
 > Remote Agent: Claude (Main) · Codex (Sub) 2개로 제한  
-> Ollama (Local): MCP Tool 실행 전담 — 빌드, UART 캡처, QEMU, 레지스터 덤프
+> Ollama (Local): MCP Tool 실행 전담 — Setup, Test, Log Tool (`mcp/server_local/toolsets.py`)
 
 ---
 
@@ -86,7 +86,7 @@ Agent 역할은 고정되어 있으며 아래 순서로 실행된다.
 | 디렉토리 | 적용 규칙 |
 |---------|----------|
 | `docs/` 전체 | Docs Rules 적용 |
-| `docs/environments/` | Docs Rules + Install Rules 적용 |
+| `docs/envs/` | Docs Rules + Install Rules 적용 |
 | 설치·실행 작업 | Install Rules 적용 |
 
 ### Docs Access Rules
@@ -97,7 +97,7 @@ Agent 역할은 고정되어 있으며 아래 순서로 실행된다.
 ```
 docs/architecture/system-design.md   (구조 파악)
   → docs/agents/<agent>.md           (특정 Agent 작업)
-  → docs/environments/<file>.md      (환경 설정)
+  → docs/envs/<file>.md              (환경 설정)
   → docs/logs/<file>.md              (실행 로그)
 ```
 
