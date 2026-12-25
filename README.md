@@ -1,0 +1,45 @@
+# local-ai-agent-mcp
+
+Local AI Agent workflow with MCP, GitHub automation, and local test execution.
+
+- AI Agent integration through MCP
+- Local MCP based tool execution
+- GitHub Issue based TEST automation
+- Documentation-first project structure
+
+## Agent Rule Files
+
+`AGENTS.md` is the single source of project rules. `CLAUDE.md` only imports it.
+
+```mermaid
+flowchart LR
+    CLAUDE["Claude Code"] --> CLAUDEMD["CLAUDE.md"]
+    CLAUDEMD -->|"imports"| AGENTS["AGENTS.md <br/> main rules"]
+    CODEX["Codex"] --> AGENTS
+    AGENTS -->|"links"| RULE["RULE_MKDOCS.md"]
+    RULE -->|"applies to"| DOCS["docs/"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class CLAUDE,CODEX entry
+    class CLAUDEMD,RULE,DOCS result
+    class AGENTS focus
+```
+
+| File | Role |
+|------|------|
+| [AGENTS.md](AGENTS.md) | Main rules shared by all agents; change rules here |
+| [CLAUDE.md](CLAUDE.md) | Imports `AGENTS.md` for Claude Code; do not add rules |
+| [RULE_MKDOCS.md](RULE_MKDOCS.md) | Writing rules for pages under `docs/` |
+
+## Documentation
+
+Details are in [docs/](docs/index.md).
+
+| Topic | Document |
+|-------|----------|
+| Architecture | [System Design](docs/architecture/system-design.md) · [Automation Design](docs/architecture/automation-design.md) |
+| MCP | [Gateway](docs/mcp/mcp_gateway.md) · [Local Server](docs/mcp/mcp_server_local.md) · [GitHub Server](docs/mcp/mcp_server_github.md) |
+| Agents | [Claude](docs/agents/claude.md) · [Codex](docs/agents/codex.md) · [Ollama](docs/agents/ollama.md) |
+| Environments | [OpenClaw on WSL2](docs/envs/openclaw_wsl2_setup.md) · [Self-hosted Runner](docs/envs/github_self_hosted_runner.md) · [GitHub Templates](docs/envs/github_templates.md) |

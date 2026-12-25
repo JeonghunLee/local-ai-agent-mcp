@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "Agent: Claude"
+    Claude Agent의 용도, Model, 설정, 인증 방법 정리.
+    [Codex](codex.md) · [Ollama](ollama.md) · [System Design](../architecture/system-design.md)
+
 ## Purpose
 
 <br/>
@@ -72,7 +76,8 @@
 
 | Path | Role |
 |------|------|
-| `claude.md` | project rule file |
+| `AGENTS.md` | project rule file (main) |
+| `CLAUDE.md` | import of `AGENTS.md` only |
 | `C:\\Users\\<user>\\.claude\\projects\\d--works-projects-local-ai-agent-mcp\\memory` | project memory |
 
 <br/>
