@@ -60,7 +60,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          name: AI Agent with MCP ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
           generate_release_notes: true
           body: |
             🚀 AI Agent with MCP Release
