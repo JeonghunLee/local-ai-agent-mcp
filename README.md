@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 `.venv` is specific to one OS. Use separate clones for Windows and WSL2.
 
-To put the whole documentation into one HTML file that needs no web server and no internet, run the Task `Mkdocs: One HTML File`. Every release has this file too: `mkdocs-site.html`.
+To put the whole documentation into one HTML file that needs no web server and no internet, run the Task `Mkdocs: One HTML File`. It writes `mkdocs-site.html`.
 
 To package the documentation as a desktop app, install Node.js and run the Task `Package : Mkdocs to Electron`. It creates a portable `.exe` on Windows or an AppImage on Linux in `electron/dist/`.
 

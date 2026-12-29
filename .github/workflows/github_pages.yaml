@@ -42,9 +42,7 @@ jobs:
 
       # 변경된 mkdocs.yml 사용
       - name: Build site (MkDocs)
-        run: |
-          mkdocs build --config-file mkdocs.yml
-          python scripts/make_html_site.py site mkdocs-site.html
+        run: mkdocs build --config-file mkdocs.yml
 
       # 변경된 mkdocs.yml 사용        
       - name: Deploy to GitHub Pages
@@ -54,27 +52,26 @@ jobs:
 
 
       # 
-      #  Automation for GitHub Release (Tag Push 시, 자동으로 Release 생성 및 Build 업로드)
+      #  Automation for GitHub Release (Tag Push 시, 자동으로 Release 생성)
       #     - https://github.com/JeonghunLee/wifisniffer/blob/main/.github/workflows/esp-idf.yml
       #    
-      - name: Create GitHub Release and upload build
+      - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          files: mkdocs-site.html
+          name: AI Agent with MCP ${{ github.ref_name }}
+          generate_release_notes: true
           body: |
             🚀 AI Agent with MCP Release
             ------------------------------------------
-            * **Version**: ${{ github.ref_name }}            
-            * **Release Date**: ${{ github.event.head_commit.timestamp }}      
-            
-            <br/>
+            * **Version**: ${{ github.ref_name }}
+            * **Release Date**: ${{ github.event.head_commit.timestamp }}
+            * **Commit**: ${{ github.sha }}
 
-            📄 **Documentation: (Supported Mkdocs)**
-              -  [GitHub Pages: Mkdocs ](https://jeonghunlee.github.io/local-ai-agent-mcp/)
-           
-          generate_release_notes: true
+            📄 **Documentation**
+            * [GitHub Pages](https://jeonghunlee.github.io/local-ai-agent-mcp/)
+
+            <br/>
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
