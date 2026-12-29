@@ -4,7 +4,7 @@
 
 !!! abstract "MCP Gateway"
     GitHub Issue와 AI Agent 두 Trigger의 MCP 연결 경로와 Tool routing 정리.
-    [MCP Server-Local](mcp_server_local.md) · [MCP Server-GitHub](mcp_server_github.md)
+    [Local MCP Server](mcp_server_local.md) · [GitHub MCP Server](mcp_server_github.md)
 
 ## Overview
 
@@ -70,8 +70,15 @@ flowchart TD
     TestResult -->|Issue execution result| ResultBridge --> IssueComment
     TestResult -->|AI Agent tool result| ResultGateway
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue,AgentRequest entry
+    class IssueComment,AgentResult,TestResult result
+    class SharedTools focus
+    style IssueTrigger fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style AgentTrigger fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
+    style LocalMCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
 ```
 
 !!! note "Trigger Boundary"
@@ -236,8 +243,8 @@ Current source execution paths:
 | Component | Location | Role |
 |------|------|------|
 | VS Code MCP Gateway | VS Code internal | MCP Server connection, tool discovery, tool routing |
-| [MCP Server-Local](mcp_server_local.md) | Local | `check_version`, `setup_python`, `build_tool`, `flash_tool`, `test_ping_*`, `get_serial_log`, `log_analyzer`, `log_snapshot` |
-| [MCP Server-GitHub](mcp_server_github.md) | Local Process + Remote GitHub API | `pr_*`, `issue_*`, `repo_*`, `workflow_*` |
+| [Local MCP Server](mcp_server_local.md) | Local | `check_version`, `setup_python`, `build_tool`, `flash_tool`, `test_ping_*`, `get_serial_log`, `log_analyzer`, `log_snapshot` |
+| [GitHub MCP Server](mcp_server_github.md) | Local Process + Remote GitHub API | `pr_*`, `issue_*`, `repo_*`, `workflow_*` |
 
 <br/>
 
@@ -396,8 +403,8 @@ Notes:
 
 <br/>
 
-- [MCP Server-Local](mcp_server_local.md)
-- [MCP Server-GitHub](mcp_server_github.md)
+- [Local MCP Server](mcp_server_local.md)
+- [GitHub MCP Server](mcp_server_github.md)
 - [System Design](../architecture/system-design.md)
 
 <br/>

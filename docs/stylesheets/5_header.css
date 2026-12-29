@@ -1,0 +1,11 @@
+/* Show the full repository name in the header instead of cutting it off */
+@media screen and (min-width: 60em) {
+  .md-header__source {
+    max-width: none;
+    width: auto;
+  }
+
+  .md-header__source .md-source__repository {
+    max-width: none;
+  }
+}

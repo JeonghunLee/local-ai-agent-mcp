@@ -1,6 +1,10 @@
-# Agent: Ollama
+# Ollama
 
 <br/>
+
+!!! abstract "Ollama"
+    Local Model을 실행하는 Ollama의 용도와 설정 정리.
+    [Claude](claude.md) · [Codex](codex.md) · [System Design](../architecture/system-design.md)
 
 ## Purpose
 

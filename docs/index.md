@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "AI Agent with MCP"
+    MCP로 Claude, Codex, Ollama, GitHub를 연결하는 AI Agent 프로젝트의 시작 페이지.
+    [System Design](architecture/system-design.md) · [Automation Design](architecture/automation-design.md) · [MCP Gateway](mcp/mcp_gateway.md)
+
 * **Purpose**    
   AI Agent workflow based on MCP  
   Connect Claude, Codex, Ollama, and GitHub operations through MCP  
@@ -41,7 +45,7 @@
 | Architecture | [System Design](architecture/system-design.md) |
 | Automation | [Automation Design](architecture/automation-design.md) |
 | MCP | [MCP Gateway](mcp/mcp_gateway.md) |
-| Local Tooling | [MCP Server-Local](mcp/mcp_server_local.md) |
+| Local Tooling | [Local MCP Server](mcp/mcp_server_local.md) |
 | GitHub Integration | [MCP Server-Github](mcp/mcp_server_github.md) |
 
 <br/>
@@ -71,7 +75,7 @@
 1. [System Design](architecture/system-design.md)
 2. [Automation Design](architecture/automation-design.md)
 3. [MCP Gateway](mcp/mcp_gateway.md)
-4. [MCP Server-Local](mcp/mcp_server_local.md)
+4. [Local MCP Server](mcp/mcp_server_local.md)
 5. [MCP Server-Github](mcp/mcp_server_github.md)
 6. Agent documents
 7. Environment documents

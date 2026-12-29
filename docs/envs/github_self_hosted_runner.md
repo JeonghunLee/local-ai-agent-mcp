@@ -1,6 +1,10 @@
-# Self-hosted Runner
+# GitHub Self-hosted Runner
 
 <br/>
+
+!!! abstract "GitHub Self-hosted Runner"
+    GitHub Actions의 Test를 내 PC에서 실행하는 Runner의 설치와 설정 정리.
+    [GitHub Templates](github_templates.md) · [Automation Design](../architecture/automation-design.md)
 
 ## References
 
@@ -427,8 +431,8 @@ For a local machine, a stable label such as `local-dev` is the simplest operatin
 <br/>
 
 - [GitHub Templates](github_templates.md)
-- [MCP Server-Local](../mcp/mcp_server_local.md)
-- [MCP Server-GitHub](../mcp/mcp_server_github.md)
+- [Local MCP Server](../mcp/mcp_server_local.md)
+- [GitHub MCP Server](../mcp/mcp_server_github.md)
 
 <br/>
 

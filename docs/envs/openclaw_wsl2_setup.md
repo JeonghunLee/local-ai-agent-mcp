@@ -1,6 +1,10 @@
-# Experiment: OpenClaw Setup on WSL2
+# OpenClaw WSL2 Setup
 
 <br/>
+
+!!! abstract "OpenClaw WSL2 Setup"
+    WSL2에 OpenClaw를 설치하는 실험 기록. 기본 흐름에는 필요 없음.
+    [System Design](../architecture/system-design.md) · [Claude](../agents/claude.md)
 
 ## Status
 

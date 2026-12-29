@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "GitHub MCP Server"
+    GitHub MCP Server의 설정과 Issue 기반 실행 흐름 정리.
+    [MCP Gateway](mcp_gateway.md) · [Local MCP Server](mcp_server_local.md)
+
 ![VS Code Extension -> MCP Servers](../imgs/mcp_server_github_00.png)
 
 ## References
@@ -86,6 +90,13 @@ flowchart TD
     C --> D["Local MCP Server"]
     D --> E["results/logs/mcp/server_local<br/>results/*.json"]
     B --> F["GitHub Issue comment"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class E,F result
+    class D focus
 ```
 
 <br/>
@@ -256,10 +267,10 @@ This distinction matters because even if GitHub MCP Server is available inside t
 
 <br/>
 
-- [MCP Server-Local](mcp_server_local.md)
+- [Local MCP Server](mcp_server_local.md)
 - [MCP Gateway](mcp_gateway.md)
 - [GitHub Templates](../envs/github_templates.md)
-- [GitHub Self Hosted Runner](../envs/github_self_hosted_runner.md)
+- [GitHub Self-hosted Runner](../envs/github_self_hosted_runner.md)
 
 <br/>
 

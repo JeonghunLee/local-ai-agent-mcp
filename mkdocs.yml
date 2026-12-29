@@ -20,18 +20,26 @@ nav:
       - System Design: architecture/system-design.md
       - Automation Design: architecture/automation-design.md
   - Dev Environment:
-      - Setup OpenClaw WSL2 : envs/openclaw_wsl2_setup.md
-      - Setup GitHub Templates: envs/github_templates.md
-      - Setup GitHub Self Hosted Runner: envs/github_self_hosted_runner.md  
+      - OpenClaw WSL2 Setup: envs/openclaw_wsl2_setup.md
+      - GitHub Templates: envs/github_templates.md
+      - GitHub Self-hosted Runner: envs/github_self_hosted_runner.md
   - Agents:
       - Claude: agents/claude.md
       - Codex: agents/codex.md
       - Ollama: agents/ollama.md
   - MCP Gateway:
       - Overview: mcp/mcp_gateway.md
-      - MCP Server-Github: mcp/mcp_server_github.md
-      - MCP Server-Local: mcp/mcp_server_local.md
+      - GitHub MCP Server: mcp/mcp_server_github.md
+      - Local MCP Server: mcp/mcp_server_local.md
   - Go To My Profile Page: https://jeonghunlee.github.io/project_ai.html#ai-agent-with-mcp   
+# docs/SKILL.md has the rules for the writers, and is not a page
+exclude_docs: |
+  SKILL.md
+
+# Old addresses that still work, and no empty line above and below a heading
+hooks:
+  - scripts/site_pages.py
+
 #
 # Plugins configuration
 # 
@@ -84,6 +92,8 @@ theme:
 
 
 markdown_extensions:
+  - toc:
+      toc_depth: 3          # On this page: one screen, so details (####) are not in it
   - admonition              # Note/Warning box https://squidfunk.github.io/mkdocs-material/reference/admonitions/
   - pymdownx.arithmatex     # Math support https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/
   - pymdownx.betterem:
@@ -101,6 +111,12 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
+  - pymdownx.tabbed:        # Tabs with ===
+      alternate_style: true
+  - pymdownx.snippets:      # Sections of README.md in a page
+      base_path: ["."]
+      check_paths: true
+  - md_in_html
   - pymdownx.superfences: # Material: https://squidfunk.github.io/mkdocs-material/reference/diagrams/
       custom_fences:
         - name: mermaid
@@ -109,6 +125,11 @@ markdown_extensions:
 
 extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML
+# Mermaid, and its settings with the layout ELK
+  - https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js
+  - javascripts/mermaid-init.js
+# A long table shows its first rows, and a button for the others
+  - javascripts/long-tables.js
 
 # my custom CSS for overriding Material theme styles
 extra_css:
@@ -119,6 +140,7 @@ extra_css:
   - stylesheets/2_toc.css  
   - stylesheets/3_admonition.css  
   - stylesheets/4_numbering.css   
+  - stylesheets/5_header.css
 
 #
 #  Setup for My Social Media Icons Links (FontAwesome Icons)

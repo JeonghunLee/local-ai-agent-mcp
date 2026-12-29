@@ -198,6 +198,10 @@ flowchart TD
     class User,Issue entry
     class CT result
     class LocalMCP focus
+    style UserLayer fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style AgentLayer fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
+    style GitHubRemote fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Automation fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
 ```
 
 The system-level CT flow is selected by the GitHub Issue label:
@@ -279,8 +283,8 @@ Local MCP execution
 - [Codex](../agents/codex.md)
 - [Ollama](../agents/ollama.md)
 - [MCP Gateway](../mcp/mcp_gateway.md)
-- [MCP Server-Local](../mcp/mcp_server_local.md)
-- [MCP Server-GitHub](../mcp/mcp_server_github.md)
+- [Local MCP Server](../mcp/mcp_server_local.md)
+- [GitHub MCP Server](../mcp/mcp_server_github.md)
 - [OpenClaw WSL2 Setup](../envs/openclaw_wsl2_setup.md)
 
 <br/>
