@@ -11,7 +11,7 @@
 <link href="mcp_server_local.html" rel="next"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>MCP Server-Github - AI Agent with MCP</title>
+<title>GitHub MCP Server - AI Agent with MCP</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -22,6 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -53,7 +54,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              MCP Server-Github
+              GitHub MCP Server
             
           </span>
 </div>
@@ -231,7 +232,7 @@
 <span class="md-ellipsis">
     
   
-    Setup OpenClaw WSL2
+    OpenClaw WSL2 Setup
   
 
     
@@ -243,7 +244,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Templates
+    GitHub Templates
   
 
     
@@ -255,7 +256,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Self Hosted Runner
+    GitHub Self-hosted Runner
   
 
     
@@ -368,7 +369,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Github
+    GitHub MCP Server
   
 
     
@@ -379,7 +380,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Github
+    GitHub MCP Server
   
 
     
@@ -506,7 +507,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Local
+    Local MCP Server
   
 
     
@@ -675,10 +676,13 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="github-mcp-server">GitHub MCP Server</h1>
-<p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">GitHub MCP Server</p>
+<p>GitHub MCP Server의 설정과 Issue 기반 실행 흐름 정리.
+<a href="mcp_gateway.html">MCP Gateway</a> · <a href="mcp_server_local.html">Local MCP Server</a></p>
+</div>
 <p><img alt="VS Code Extension -&gt; MCP Servers" src="../imgs/mcp_server_github_00.png"/></p>
 <h2 id="references">References</h2>
-<p><br/></p>
 <ul>
 <li>Manual: <a href="https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/use-the-github-mcp-server">https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/use-the-github-mcp-server</a></li>
 <li>Node.js server: <a href="https://github.com/github/github-mcp-server">https://github.com/github/github-mcp-server</a></li>
@@ -686,7 +690,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="overview">Overview</h2>
-<p><br/></p>
 <p>GitHub MCP Server is an external MCP Server used by MCP clients such as VS Code to read and update GitHub resources.</p>
 <p>Current role in this repository:</p>
 <ul>
@@ -711,7 +714,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="current-position-in-this-repository">Current Position In This Repository</h2>
-<p><br/></p>
 <p>Current automated TEST flow:</p>
 <div class="highlight"><pre><span></span><code>GitHub Issue
   -&gt; GitHub Actions
@@ -739,17 +741,22 @@
 <p><br/></p>
 <hr/>
 <h3 id="flow">Flow</h3>
-<p><br/></p>
 <pre class="mermaid"><code>flowchart TD
     A["GitHub Issue"] --&gt; B["GitHub Actions"]
     B --&gt; C["Python bridge&lt;br/&gt;mcp.scripts.run_test_request"]
     C --&gt; D["Local MCP Server"]
     D --&gt; E["results/logs/mcp/server_local&lt;br/&gt;results/*.json"]
-    B --&gt; F["GitHub Issue comment"]</code></pre>
+    B --&gt; F["GitHub Issue comment"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class E,F result
+    class D focus</code></pre>
 <p><br/></p>
 <hr/>
 <h2 id="vs-code-configuration">VS Code Configuration</h2>
-<p><br/></p>
 <p>The following is an installation or registration example. It is not present in the current repository <code>.vscode/mcp.json</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"servers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -776,7 +783,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="example-startup-log">Example Startup Log</h2>
-<p><br/></p>
 <div class="highlight"><pre><span></span><code>2026-04-17 10:33:22.770 [info] Starting server io.github.github/github-mcp-server
 2026-04-17 10:33:22.770 [info] Connection state: Starting
 2026-04-17 10:33:22.770 [info] Starting server from LocalProcess extension host
@@ -789,7 +795,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="main-capabilities">Main Capabilities</h2>
-<p><br/></p>
 <p>Capability groups:</p>
 <ul>
 <li>Repository lookup and search</li>
@@ -802,7 +807,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="roles">Roles</h3>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1082,7 +1086,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="practical-grouping">Practical Grouping</h3>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1116,28 +1119,32 @@
 <p><br/></p>
 <hr/>
 <h2 id="role-separation">Role Separation</h2>
-<p><br/></p>
 <p>Current separation:</p>
 <ul>
-<li>GitHub MCP Server</li>
+<li>GitHub MCP Server<ul>
 <li>GitHub state lookup</li>
 <li>Issue, comment, review, and Actions result lookup and update</li>
-<li>Local MCP Server</li>
+</ul>
+</li>
+<li>Local MCP Server<ul>
 <li>local tool execution such as <code>build_tool</code>, <code>flash_tool</code>, and <code>log_analyzer</code></li>
 <li>log files and result JSON output</li>
-<li>GitHub Actions</li>
+</ul>
+</li>
+<li>GitHub Actions<ul>
 <li>bridge between Issue events and Local MCP execution</li>
+</ul>
+</li>
 </ul>
 <p>This distinction matters because even if GitHub MCP Server is available inside the IDE, Issue-based local TEST execution still depends on the workflow runner path.</p>
 <p><br/></p>
 <hr/>
 <h2 id="related">Related</h2>
-<p><br/></p>
 <ul>
-<li><a href="mcp_server_local.html">MCP Server-Local</a></li>
+<li><a href="mcp_server_local.html">Local MCP Server</a></li>
 <li><a href="mcp_gateway.html">MCP Gateway</a></li>
 <li><a href="../envs/github_templates.html">GitHub Templates</a></li>
-<li><a href="../envs/github_self_hosted_runner.html">GitHub Self Hosted Runner</a></li>
+<li><a href="../envs/github_self_hosted_runner.html">GitHub Self-hosted Runner</a></li>
 </ul>
 <p><br/></p>
 <hr/>
@@ -1166,13 +1173,13 @@
               </div>
 </div>
 </a>
-<a aria-label="Next: MCP Server-Local" class="md-footer__link md-footer__link--next" href="mcp_server_local.html">
+<a aria-label="Next: Local MCP Server" class="md-footer__link md-footer__link--next" href="mcp_server_local.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                MCP Server-Local
+                Local MCP Server
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1213,5 +1220,8 @@
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
 <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

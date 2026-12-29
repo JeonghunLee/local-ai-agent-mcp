@@ -22,6 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -376,7 +377,7 @@
 <span class="md-ellipsis">
     
   
-    Setup OpenClaw WSL2
+    OpenClaw WSL2 Setup
   
 
     
@@ -388,7 +389,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Templates
+    GitHub Templates
   
 
     
@@ -400,7 +401,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Self Hosted Runner
+    GitHub Self-hosted Runner
   
 
     
@@ -512,7 +513,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Github
+    GitHub MCP Server
   
 
     
@@ -524,7 +525,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Local
+    Local MCP Server
   
 
     
@@ -711,14 +712,12 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="automation-design">Automation Design</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Automation Design</p>
 <p>GitHub Actions Runner와 Jenkins 기반 CT 자동화 흐름 정리.
-<a href="system-design.html">System Design</a> · <a href="../mcp/mcp_server_local.html">MCP Server-Local</a></p>
+<a href="system-design.html">System Design</a> · <a href="../mcp/mcp_server_local.html">Local MCP Server</a></p>
 </div>
 <h2 id="scope">Scope</h2>
-<p><br/></p>
 <p>This document describes automation from a <strong>Continuous Testing (CT)</strong> point of view.</p>
 <p>The CT design has two main flows:</p>
 <ol>
@@ -739,7 +738,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="cicd-and-ct-responsibility">CI/CD and CT Responsibility</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -800,7 +798,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="ct-architecture">CT Architecture</h2>
-<p><br/></p>
 <p>CT automation is divided into two independent Main Flows. They use different automation entrypoints and different Local MCP Server entrypoints.</p>
 <table>
 <thead>
@@ -830,11 +827,8 @@
 <p><br/></p>
 <hr/>
 <h2 id="main-flow-ct">Main Flow CT</h2>
-<p><br/></p>
-<p><br/></p>
 <hr/>
 <h3 id="github-runner-ct">GitHub Runner CT</h3>
-<p><br/></p>
 <p>This flow is selected by the <code>test-request-runner</code> label.</p>
 <pre class="mermaid"><code>flowchart TD
     Issue["GitHub Issue&lt;br/&gt;test-request-runner"]
@@ -864,8 +858,14 @@
     Result --&gt; Artifact
     Result --&gt; ResultBridge --&gt; Comment
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;</code></pre>
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue entry
+    class Result,Artifact,Comment result
+    class SharedTools focus
+    style Bridge fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style MCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5</code></pre>
 <p>Source behavior:</p>
 <ul>
 <li>The workflow listens for Issue <code>opened</code>, <code>edited</code>, and <code>reopened</code> events.</li>
@@ -896,7 +896,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="jenkins-direct-ct">Jenkins Direct CT</h3>
-<p><br/></p>
 <p>This flow is selected by the <code>test-request-direct</code> label and the <code>jenkins</code> target runner value.</p>
 <pre class="mermaid"><code>flowchart TD
     Issue["GitHub Issue&lt;br/&gt;test-request-direct&lt;br/&gt;Target Runner: jenkins"]
@@ -926,8 +925,14 @@
     Result --&gt; Artifact
     Result --&gt; ResultBridge --&gt; Comment
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;</code></pre>
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue entry
+    class Result,Artifact,Comment result
+    class SharedTools focus
+    style Bridge fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style MCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5</code></pre>
 <p>Source behavior:</p>
 <ul>
 <li>Jenkins accepts the GitHub Issue webhook and reads its number, body, repository, and labels.</li>
@@ -948,12 +953,10 @@
 <p><br/></p>
 <hr/>
 <h2 id="shared-python-bridge">Shared Python Bridge</h2>
-<p><br/></p>
 <p>The Python Bridge is the common adapter between automation and MCP.</p>
 <p><br/></p>
 <hr/>
 <h3 id="request-and-test-execution">Request and TEST execution</h3>
-<p><br/></p>
 <p><code>mcp/scripts/run_test_request.py</code>:</p>
 <div class="admonition note">
 <p class="admonition-title">Request Bridge Direction</p>
@@ -976,7 +979,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="test-result-reporting">TEST result reporting</h3>
-<p><br/></p>
 <p><code>mcp/scripts/make_test_result.py</code>:</p>
 <div class="admonition note">
 <p class="admonition-title">Result Bridge Direction</p>
@@ -1000,7 +1002,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="two-local-mcp-servers">Two Local MCP Servers</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1027,13 +1028,17 @@
 </table>
 <p>The two entrypoints share the same implementation:</p>
 <ul>
-<li><code>mcp/server_local/runtime.py</code></li>
+<li><code>mcp/server_local/runtime.py</code><ul>
 <li>MCP stdio transport</li>
 <li><code>initialize</code>, <code>tools/list</code>, and <code>tools/call</code></li>
 <li>server and per-tool logging</li>
-<li><code>mcp/server_local/toolsets.py</code></li>
+</ul>
+</li>
+<li><code>mcp/server_local/toolsets.py</code><ul>
 <li>common tool catalog and handlers</li>
 <li>Setup, Test, and Log tool execution</li>
+</ul>
+</li>
 </ul>
 <div class="admonition success">
 <p class="admonition-title">Shared TEST Tool Extension</p>
@@ -1054,7 +1059,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="test-result-and-reporting">TEST Result and Reporting</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1104,7 +1108,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="source-alignment-notes">Source Alignment Notes</h2>
-<p><br/></p>
 <ul>
 <li><code>github_pages.yaml</code> is the current GitHub CI/CD workflow and is separate from Issue-based CT. Its current job uses <code>ubuntu-latest</code>, not the <code>local-dev</code> self-hosted runner.</li>
 <li><code>test_request_local.yaml</code> is the GitHub Actions CT workflow and explicitly uses the <code>local-dev</code> self-hosted runner.</li>
@@ -1114,12 +1117,11 @@
 <p><br/></p>
 <hr/>
 <h2 id="related">Related</h2>
-<p><br/></p>
 <ul>
 <li><a href="system-design.html">System Design</a></li>
 <li><a href="../mcp/mcp_gateway.html">MCP Gateway</a></li>
-<li><a href="../mcp/mcp_server_local.html">MCP Server-Local</a></li>
-<li><a href="../mcp/mcp_server_github.html">MCP Server-GitHub</a></li>
+<li><a href="../mcp/mcp_server_local.html">Local MCP Server</a></li>
+<li><a href="../mcp/mcp_server_github.html">GitHub MCP Server</a></li>
 <li><a href="../envs/github_templates.html">GitHub Templates</a></li>
 <li><a href="../envs/github_self_hosted_runner.html">GitHub Self-hosted Runner</a></li>
 </ul>
@@ -1150,13 +1152,13 @@
               </div>
 </div>
 </a>
-<a aria-label="Next: Setup OpenClaw WSL2" class="md-footer__link md-footer__link--next" href="../envs/openclaw_wsl2_setup.html">
+<a aria-label="Next: OpenClaw WSL2 Setup" class="md-footer__link md-footer__link--next" href="../envs/openclaw_wsl2_setup.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                Setup OpenClaw WSL2
+                OpenClaw WSL2 Setup
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1197,5 +1199,8 @@
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
 <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

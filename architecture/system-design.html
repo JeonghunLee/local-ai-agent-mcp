@@ -22,6 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -403,7 +404,7 @@
 <span class="md-ellipsis">
     
   
-    Setup OpenClaw WSL2
+    OpenClaw WSL2 Setup
   
 
     
@@ -415,7 +416,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Templates
+    GitHub Templates
   
 
     
@@ -427,7 +428,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Self Hosted Runner
+    GitHub Self-hosted Runner
   
 
     
@@ -539,7 +540,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Github
+    GitHub MCP Server
   
 
     
@@ -551,7 +552,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Local
+    Local MCP Server
   
 
     
@@ -765,14 +766,12 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="system-design">System Design</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">System Design</p>
 <p>AI Agent, MCP, GitHub, 자동화의 상위 구조와 역할 분리 정리.
 <a href="automation-design.html">Automation Design</a> · <a href="../mcp/mcp_gateway.html">MCP Gateway</a></p>
 </div>
 <h2 id="scope">Scope</h2>
-<p><br/></p>
 <ul>
 <li>AI Agent structure</li>
 <li>MCP connection model</li>
@@ -782,7 +781,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="document-split">Document Split</h2>
-<p><br/></p>
 <p>This document covers the top-level system structure.</p>
 <p>Execution flows and automation details are documented separately:</p>
 <ul>
@@ -791,7 +789,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="ai-agents">AI Agents</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -829,10 +826,8 @@
 <p><br/></p>
 <hr/>
 <h2 id="remote-ai-agents">Remote AI Agents</h2>
-<p><br/></p>
 <hr/>
 <h3 id="responsibility">Responsibility</h3>
-<p><br/></p>
 <ul>
 <li>code generation</li>
 <li>document writing</li>
@@ -844,17 +839,19 @@
 <p><br/></p>
 <hr/>
 <h3 id="deployment">Deployment</h3>
-<p><br/></p>
 <ul>
-<li>baseline</li>
+<li>baseline<ul>
 <li>one Remote AI Agent</li>
-<li>optional extension</li>
+</ul>
+</li>
+<li>optional extension<ul>
 <li>add Local AI Agent</li>
+</ul>
+</li>
 </ul>
 <p><br/></p>
 <hr/>
 <h3 id="practical-model">Practical Model</h3>
-<p><br/></p>
 <ul>
 <li>one Remote AI Agent can perform both Main AI and Sub AI roles</li>
 <li>separate Main AI and Sub AI is an operating model, not a hard requirement</li>
@@ -862,10 +859,8 @@
 <p><br/></p>
 <hr/>
 <h2 id="local-ai-agents">Local AI Agents</h2>
-<p><br/></p>
 <hr/>
 <h3 id="characteristics">Characteristics</h3>
-<p><br/></p>
 <ul>
 <li>optional component</li>
 <li>local execution support</li>
@@ -874,7 +869,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="examples">Examples</h3>
-<p><br/></p>
 <ul>
 <li>Ollama</li>
 <li>MLX</li>
@@ -883,7 +877,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="usage">Usage</h3>
-<p><br/></p>
 <ul>
 <li>remote API cost reduction</li>
 <li>repeated local test support</li>
@@ -892,7 +885,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="system-diagram">System Diagram</h2>
-<p><br/></p>
 <pre class="mermaid"><code>flowchart TD
     subgraph UserLayer["User / IDE"]
         User["User"]
@@ -939,7 +931,11 @@
     classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
     class User,Issue entry
     class CT result
-    class LocalMCP focus</code></pre>
+    class LocalMCP focus
+    style UserLayer fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style AgentLayer fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
+    style GitHubRemote fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Automation fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5</code></pre>
 <p>The system-level CT flow is selected by the GitHub Issue label:</p>
 <ul>
 <li><code>test-request-runner</code> routes CT through GitHub Actions to the self-hosted runner.</li>
@@ -950,7 +946,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="ai-agent-working">AI Agent Working</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1005,7 +1000,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="agent-interference">Agent Interference</h2>
-<p><br/></p>
 <ul>
 <li>direct overlap minimization</li>
 <li>JSON, log, and comment based handoff</li>
@@ -1020,7 +1014,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="design-principles">Design Principles</h2>
-<p><br/></p>
 <ul>
 <li>simple execution path first</li>
 <li>clear split between <code>direct</code> and <code>runner</code></li>
@@ -1032,15 +1025,14 @@
 <p><br/></p>
 <hr/>
 <h2 id="related">Related</h2>
-<p><br/></p>
 <ul>
 <li><a href="automation-design.html">Automation Design</a></li>
 <li><a href="../agents/claude.html">Claude</a></li>
 <li><a href="../agents/codex.html">Codex</a></li>
 <li><a href="../agents/ollama.html">Ollama</a></li>
 <li><a href="../mcp/mcp_gateway.html">MCP Gateway</a></li>
-<li><a href="../mcp/mcp_server_local.html">MCP Server-Local</a></li>
-<li><a href="../mcp/mcp_server_github.html">MCP Server-GitHub</a></li>
+<li><a href="../mcp/mcp_server_local.html">Local MCP Server</a></li>
+<li><a href="../mcp/mcp_server_github.html">GitHub MCP Server</a></li>
 <li><a href="../envs/openclaw_wsl2_setup.html">OpenClaw WSL2 Setup</a></li>
 </ul>
 <p><br/></p>
@@ -1117,5 +1109,8 @@
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
 <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

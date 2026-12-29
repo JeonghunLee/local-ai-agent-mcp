@@ -22,6 +22,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -231,7 +232,7 @@
 <span class="md-ellipsis">
     
   
-    Setup OpenClaw WSL2
+    OpenClaw WSL2 Setup
   
 
     
@@ -243,7 +244,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Templates
+    GitHub Templates
   
 
     
@@ -255,7 +256,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Self Hosted Runner
+    GitHub Self-hosted Runner
   
 
     
@@ -530,7 +531,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Github
+    GitHub MCP Server
   
 
     
@@ -542,7 +543,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Local
+    Local MCP Server
   
 
     
@@ -747,27 +748,29 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="mcp-gateway">MCP Gateway</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">MCP Gateway</p>
 <p>GitHub Issue와 AI Agent 두 Trigger의 MCP 연결 경로와 Tool routing 정리.
-<a href="mcp_server_local.html">MCP Server-Local</a> · <a href="mcp_server_github.html">MCP Server-GitHub</a></p>
+<a href="mcp_server_local.html">Local MCP Server</a> · <a href="mcp_server_github.html">GitHub MCP Server</a></p>
 </div>
 <h2 id="overview">Overview</h2>
-<p><br/></p>
 <p>The MCP-based system has two trigger paths.</p>
 <ol>
-<li><strong>GitHub Issue Trigger</strong></li>
+<li><strong>GitHub Issue Trigger</strong><ul>
 <li>A GitHub Issue requests CT execution.</li>
 <li>The Issue label selects the GitHub Self-hosted Runner
-     or Jenkins automation path.</li>
+ or Jenkins automation path.</li>
 <li>The shared Python Bridge calls <code>mcp-server-local-runner</code>
-     or <code>mcp-server-local-direct</code>.</li>
-<li><strong>AI Agent Trigger</strong></li>
+ or <code>mcp-server-local-direct</code>.</li>
+</ul>
+</li>
+<li><strong>AI Agent Trigger</strong><ul>
 <li>An AI Agent requests a tool through the VS Code
-     MCP Gateway.</li>
+ MCP Gateway.</li>
 <li>The Gateway discovers and routes tools to the Local
-     MCP Server or GitHub MCP Server.</li>
+ MCP Server or GitHub MCP Server.</li>
+</ul>
+</li>
 </ol>
 <pre class="mermaid"><code>flowchart TD
     subgraph IssueTrigger["1. GitHub Issue Trigger"]
@@ -814,8 +817,15 @@
     TestResult --&gt;|Issue execution result| ResultBridge --&gt; IssueComment
     TestResult --&gt;|AI Agent tool result| ResultGateway
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;</code></pre>
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue,AgentRequest entry
+    class IssueComment,AgentResult,TestResult result
+    class SharedTools focus
+    style IssueTrigger fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style AgentTrigger fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
+    style LocalMCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5</code></pre>
 <div class="admonition note">
 <p class="admonition-title">Trigger Boundary</p>
 <ul>
@@ -845,7 +855,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="current-mcp-source-mapping">Current MCP Source Mapping</h2>
-<p><br/></p>
 <p>The two Trigger paths are implemented with the following repository sources.</p>
 <table>
 <thead>
@@ -972,7 +981,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="mcp-purpose">MCP Purpose</h2>
-<p><br/></p>
 <ul>
 <li>AI Agent to Local Tool connection</li>
 <li>AI Agent to GitHub resource connection</li>
@@ -982,7 +990,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="ai-agent-connection-purpose">AI Agent Connection Purpose</h3>
-<p><br/></p>
 <ul>
 <li>shell command dependency reduction</li>
 <li>common interface for build, flash, test, log tools</li>
@@ -992,21 +999,25 @@
 <p><br/></p>
 <hr/>
 <h2 id="deployment-note">Deployment Note</h2>
-<p><br/></p>
 <ul>
-<li>Reference model</li>
+<li>Reference model<ul>
 <li>Main AI, Sub AI, Local AI role split</li>
-<li>Practical model</li>
+</ul>
+</li>
+<li>Practical model<ul>
 <li>one Remote AI Agent can cover Main AI + Sub AI together</li>
 <li>Local AI is optional</li>
-<li>Interpretation</li>
+</ul>
+</li>
+<li>Interpretation<ul>
 <li>role split is a documentation model</li>
 <li>runtime deployment can use 1, 2, or 3 agents</li>
+</ul>
+</li>
 </ul>
 <p><br/></p>
 <hr/>
 <h2 id="role">Role</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1022,12 +1033,12 @@
 <td>MCP Server connection, tool discovery, tool routing</td>
 </tr>
 <tr>
-<td><a href="mcp_server_local.html">MCP Server-Local</a></td>
+<td><a href="mcp_server_local.html">Local MCP Server</a></td>
 <td>Local</td>
 <td><code>check_version</code>, <code>setup_python</code>, <code>build_tool</code>, <code>flash_tool</code>, <code>test_ping_*</code>, <code>get_serial_log</code>, <code>log_analyzer</code>, <code>log_snapshot</code></td>
 </tr>
 <tr>
-<td><a href="mcp_server_github.html">MCP Server-GitHub</a></td>
+<td><a href="mcp_server_github.html">GitHub MCP Server</a></td>
 <td>Local Process + Remote GitHub API</td>
 <td><code>pr_*</code>, <code>issue_*</code>, <code>repo_*</code>, <code>workflow_*</code></td>
 </tr>
@@ -1036,7 +1047,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="current-usage">Current Usage</h2>
-<p><br/></p>
 <ol>
 <li>VS Code reads <code>.vscode/mcp.json</code>.</li>
 <li>VS Code connects MCP servers.</li>
@@ -1052,7 +1062,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="routing-rules">Routing Rules</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1082,7 +1091,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="protocol-flow">Protocol Flow</h2>
-<p><br/></p>
 <pre class="mermaid"><code>sequenceDiagram
     participant A as AI Agent
     participant G as VS Code MCP Gateway
@@ -1106,22 +1114,24 @@
 <p><br/></p>
 <hr/>
 <h2 id="gateway-scope">Gateway Scope</h2>
-<p><br/></p>
 <ul>
-<li>covered</li>
+<li>covered<ul>
 <li>MCP Server connection</li>
 <li>tool discovery</li>
 <li>tool call routing</li>
-<li>not covered</li>
+</ul>
+</li>
+<li>not covered<ul>
 <li>GitHub event webhook receive</li>
 <li>result polling</li>
 <li>automatic result analysis chaining</li>
 <li>automatic final report posting</li>
 </ul>
+</li>
+</ul>
 <p><br/></p>
 <hr/>
 <h2 id="agent-tool-access">Agent Tool Access</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1163,10 +1173,8 @@
 <p><br/></p>
 <hr/>
 <h2 id="cicdct-relation">CI/CD/CT Relation</h2>
-<p><br/></p>
 <hr/>
 <h3 id="direct-mcp-path">Direct MCP Path</h3>
-<p><br/></p>
 <div class="highlight"><pre><span></span><code>AI Agent
   -&gt; VS Code MCP Gateway
   -&gt; Local MCP Server or GitHub MCP Server
@@ -1174,7 +1182,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="github-issue-based-ct-path">GitHub Issue Based CT Path</h3>
-<p><br/></p>
 <div class="highlight"><pre><span></span><code>GitHub Issue
   -&gt; GitHub Actions or Jenkins
   -&gt; Python bridge
@@ -1183,19 +1190,22 @@
 </code></pre></div>
 <p>Notes:</p>
 <ul>
-<li><code>test-request-runner</code></li>
+<li><code>test-request-runner</code><ul>
 <li>GitHub Actions + self-hosted runner path</li>
-<li><code>test-request-direct</code></li>
+</ul>
+</li>
+<li><code>test-request-direct</code><ul>
 <li>Jenkins direct execution path</li>
+</ul>
+</li>
 <li>both paths are outside the VS Code internal gateway scope</li>
 </ul>
 <p><br/></p>
 <hr/>
 <h2 id="related">Related</h2>
-<p><br/></p>
 <ul>
-<li><a href="mcp_server_local.html">MCP Server-Local</a></li>
-<li><a href="mcp_server_github.html">MCP Server-GitHub</a></li>
+<li><a href="mcp_server_local.html">Local MCP Server</a></li>
+<li><a href="mcp_server_github.html">GitHub MCP Server</a></li>
 <li><a href="../architecture/system-design.html">System Design</a></li>
 </ul>
 <p><br/></p>
@@ -1225,13 +1235,13 @@
               </div>
 </div>
 </a>
-<a aria-label="Next: MCP Server-Github" class="md-footer__link md-footer__link--next" href="mcp_server_github.html">
+<a aria-label="Next: GitHub MCP Server" class="md-footer__link md-footer__link--next" href="mcp_server_github.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                MCP Server-Github
+                GitHub MCP Server
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1272,5 +1282,8 @@
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
 <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

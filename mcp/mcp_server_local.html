@@ -10,7 +10,7 @@
 <link href="mcp_server_github.html" rel="prev"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>MCP Server-Local - AI Agent with MCP</title>
+<title>Local MCP Server - AI Agent with MCP</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -21,6 +21,7 @@
 <link href="../stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -52,7 +53,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              MCP Server-Local
+              Local MCP Server
             
           </span>
 </div>
@@ -230,7 +231,7 @@
 <span class="md-ellipsis">
     
   
-    Setup OpenClaw WSL2
+    OpenClaw WSL2 Setup
   
 
     
@@ -242,7 +243,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Templates
+    GitHub Templates
   
 
     
@@ -254,7 +255,7 @@
 <span class="md-ellipsis">
     
   
-    Setup GitHub Self Hosted Runner
+    GitHub Self-hosted Runner
   
 
     
@@ -366,7 +367,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Github
+    GitHub MCP Server
   
 
     
@@ -379,7 +380,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Local
+    Local MCP Server
   
 
     
@@ -390,7 +391,7 @@
 <span class="md-ellipsis">
     
   
-    MCP Server-Local
+    Local MCP Server
   
 
     
@@ -431,10 +432,10 @@
 <nav aria-label="Current Flows - direct" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#flow">
+<a class="md-nav__link" href="#direct-flow">
 <span class="md-ellipsis">
       
-        Flow
+        Direct Flow
       
     </span>
 </a>
@@ -453,10 +454,10 @@
 <nav aria-label="Current Flows - runner" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#flow_1">
+<a class="md-nav__link" href="#runner-flow">
 <span class="md-ellipsis">
       
-        Flow
+        Runner Flow
       
     </span>
 </a>
@@ -610,10 +611,10 @@
 <nav aria-label="Current Flows - direct" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#flow">
+<a class="md-nav__link" href="#direct-flow">
 <span class="md-ellipsis">
       
-        Flow
+        Direct Flow
       
     </span>
 </a>
@@ -632,10 +633,10 @@
 <nav aria-label="Current Flows - runner" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#flow_1">
+<a class="md-nav__link" href="#runner-flow">
 <span class="md-ellipsis">
       
-        Flow
+        Runner Flow
       
     </span>
 </a>
@@ -754,7 +755,6 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="local-mcp-server">Local MCP Server</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Local MCP Server</p>
 <p>Local MCP Server의 구조, 설정, direct / runner 실행 흐름 정리.
@@ -762,14 +762,15 @@
 </div>
 <p><img alt="VS Code Extension -&gt; MCP Servers" src="../imgs/mcp_server_local_00.png"/></p>
 <h2 id="overview">Overview</h2>
-<p><br/></p>
 <p>This document describes the Local MCP Server structure used in the local environment and the GitHub Issue based TEST request flow.</p>
 <p>Current repository design:</p>
 <ul>
 <li>one shared Local MCP core</li>
-<li>two entrypoints</li>
+<li>two entrypoints<ul>
 <li><code>mcp.server_local_direct.server</code></li>
 <li><code>mcp.server_local_runner.server</code></li>
+</ul>
+</li>
 </ul>
 <p>Shared runtime and tool definitions are under <code>mcp/server_local/</code>.</p>
 <div class="highlight"><pre><span></span><code>mcp/
@@ -822,7 +823,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="local-mcp-server-configuration">Local MCP Server Configuration</h2>
-<p><br/></p>
 <p><code>.vscode/mcp.json</code> is the repository configuration used by VS Code to register and start the Local MCP Server for an AI Agent.</p>
 <p>Current configuration:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -883,10 +883,12 @@
     Gateway --&gt; DirectMCP --&gt; Runtime --&gt; SharedTools --&gt; Result
     Result --&gt;|tool result| Gateway --&gt; Agent
 
-    classDef config fill:#d0ebff,stroke:#1971c2,stroke-width:3px,color:#000;
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class Config config;
-    class SharedTools sharedTools;</code></pre>
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Agent,Config entry
+    class Result result
+    class SharedTools focus</code></pre>
 <div class="admonition tip">
 <p class="admonition-title">Extending the Local MCP Configuration</p>
 <ul>
@@ -902,7 +904,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="current-flows-direct">Current Flows - direct</h2>
-<p><br/></p>
 <p>This path does not require GitHub Actions or a self-hosted runner.</p>
 <div class="highlight"><pre><span></span><code>VS Code MCP Gateway
   -&gt; mcp-server-local-direct
@@ -936,16 +937,21 @@
 </code></pre></div>
 <p><br/></p>
 <hr/>
-<h3 id="flow">Flow</h3>
-<p><br/></p>
+<h3 id="direct-flow">Direct Flow</h3>
 <pre class="mermaid"><code>flowchart TD
     A["VS Code MCP Gateway"] --&gt; B["mcp-server-local-direct"]
     B --&gt; C["Local tools"]
-    C --&gt; D["log files + tool result payload"]</code></pre>
+    C --&gt; D["log files + tool result payload"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class D result
+    class B focus</code></pre>
 <p><br/></p>
 <hr/>
 <h2 id="current-flows-runner">Current Flows - runner</h2>
-<p><br/></p>
 <p>This path requires GitHub Actions and a self-hosted runner.</p>
 <div class="highlight"><pre><span></span><code>GitHub Issue
   -&gt; GitHub Actions workflow
@@ -970,17 +976,24 @@
 </ul>
 <p><br/></p>
 <hr/>
-<h3 id="flow_1">Flow</h3>
-<p><br/></p>
+<h3 id="runner-flow">Runner Flow</h3>
 <pre class="mermaid"><code>flowchart TD
-    A["GitHub Issue&lt;br/&gt;Test Request"] --&gt; B["GitHub Actions"]
-    B --&gt; D["Self-hosted Runner&lt;br/&gt;[self-hosted, local-dev]"]
-    D --&gt; E["Python bridge&lt;br/&gt;mcp.scripts.run_test_request"]
-    E --&gt; F["mcp-server-local-runner"]
-    F --&gt; G["selected tools"]
-    G --&gt; I["results/logs/mcp/server_local&lt;br/&gt;results/*.json"]
-    I --&gt; C["Result Bridge&lt;br/&gt;mcp.scripts.make_test_result"]
-    C --&gt; S["actions/github-script"]
+    A["GitHub Issue&lt;br/&gt;Test Request"] --&gt; B
+
+    subgraph Actions["GitHub Actions"]
+        B["Workflow&lt;br/&gt;test_request_local.yaml"]
+        S["actions/github-script"]
+    end
+
+    subgraph Runner["Self-hosted Runner: local-dev"]
+        E["Python bridge&lt;br/&gt;mcp.scripts.run_test_request"] --&gt; F["mcp-server-local-runner"]
+        F --&gt; G["selected tools"]
+        G --&gt; I["results/logs/mcp/server_local&lt;br/&gt;results/*.json"]
+        I --&gt; C["Result Bridge&lt;br/&gt;mcp.scripts.make_test_result"]
+    end
+
+    B --&gt; Runner
+    C --&gt; S
     S --&gt; H["Comment result on issue"]
 
     classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
@@ -988,11 +1001,12 @@
     classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
     class A entry
     class I,H result
-    class F focus</code></pre>
+    class F focus
+    style Actions fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Runner fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5</code></pre>
 <p><br/></p>
 <hr/>
 <h2 id="flow-decision">Flow Decision</h2>
-<p><br/></p>
 <p>Use <code>direct</code> when:</p>
 <ul>
 <li>a VS Code or local client should start the Local MCP Server directly</li>
@@ -1008,7 +1022,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="test-request-flow">Test Request Flow</h2>
-<p><br/></p>
 <p>Current automated TEST Request flow:</p>
 <div class="highlight"><pre><span></span><code>GitHub Issue
   -&gt; test_request_local.yaml
@@ -1021,7 +1034,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="request-source">Request Source</h3>
-<p><br/></p>
 <p>Issue body format source:</p>
 <ul>
 <li><code>.github/ISSUE_TEMPLATE/test_request_direct.yml</code></li>
@@ -1032,10 +1044,12 @@
 <li><code>Template Version</code></li>
 <li><code>Target Runner</code></li>
 <li><code>Branch / Tag / Commit</code></li>
-<li>category checklist</li>
+<li>category checklist<ul>
 <li><code>Setup Tools Checklist</code></li>
 <li><code>Test Tools Checklist</code></li>
 <li><code>Log Tools Checklist</code></li>
+</ul>
+</li>
 </ul>
 <p>Reference:</p>
 <ul>
@@ -1044,7 +1058,6 @@
 <p><br/></p>
 <hr/>
 <h3 id="python-bridge">Python Bridge</h3>
-<p><br/></p>
 <p>Bridge script:</p>
 <ul>
 <li><code>mcp/scripts/run_test_request.py</code></li>
@@ -1068,11 +1081,13 @@
 <li><code>runner</code> maps to <code>mcp.server_local_runner.server</code></li>
 <li><code>call_local_mcp()</code> starts <code>python -m &lt;server module&gt;</code> as a subprocess</li>
 <li>JSON-RPC requests are sent over <code>stdin</code></li>
-<li>request order:</li>
+<li>request order:<ul>
 <li><code>initialize</code></li>
 <li><code>notifications/initialized</code></li>
 <li><code>tools/list</code></li>
 <li><code>tools/call</code></li>
+</ul>
+</li>
 <li><code>stdout</code> is parsed to build the result JSON and Issue comment payload</li>
 </ul>
 <p>Practical runner flow:</p>
@@ -1092,11 +1107,17 @@
     C --&gt; G["tools/call"]
     G --&gt; H["tool execution result"]
     H --&gt; I["results/Github-ISSUE-TR-&lt;issue_number&gt;.json"]
-    H --&gt; J["GitHub Issue comment payload"]</code></pre>
+    H --&gt; J["GitHub Issue comment payload"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class H,I,J result
+    class C focus</code></pre>
 <p><br/></p>
 <hr/>
 <h3 id="server-resolution">Server Resolution</h3>
-<p><br/></p>
 <p>Current resolution logic:</p>
 <ul>
 <li><code>direct</code> -&gt; <code>mcp.server_local_direct.server</code></li>
@@ -1110,7 +1131,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="tool-execution">Tool Execution</h2>
-<p><br/></p>
 <p>Current tool set definition:</p>
 <ul>
 <li><code>mcp/server_local/toolsets.py</code></li>
@@ -1144,7 +1164,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="outputs">Outputs</h2>
-<p><br/></p>
 <p>Current output directories:</p>
 <ul>
 <li><code>results/logs/mcp/server_local/</code></li>
@@ -1174,7 +1193,6 @@
 <p><br/></p>
 <hr/>
 <h2 id="current-limitations">Current Limitations</h2>
-<p><br/></p>
 <p>The current implementation is still closer to a test-focused local harness.</p>
 <ul>
 <li><code>build_tool</code> runs <code>ping</code> instead of a build</li>
@@ -1192,12 +1210,11 @@
 <p><br/></p>
 <hr/>
 <h2 id="related-files">Related Files</h2>
-<p><br/></p>
 <ul>
 <li><a href="mcp_gateway.html">MCP Gateway</a></li>
-<li><a href="mcp_server_github.html">MCP Server-GitHub</a></li>
+<li><a href="mcp_server_github.html">GitHub MCP Server</a></li>
 <li><a href="../envs/github_templates.html">GitHub Templates</a></li>
-<li><a href="../envs/github_self_hosted_runner.html">GitHub Self Hosted Runner</a></li>
+<li><a href="../envs/github_self_hosted_runner.html">GitHub Self-hosted Runner</a></li>
 <li><code>.github/ISSUE_TEMPLATE/test_request_direct.yml</code></li>
 <li><code>.github/ISSUE_TEMPLATE/test_request_runner.yml</code></li>
 </ul>
@@ -1215,7 +1232,7 @@
 </main>
 <footer class="md-footer">
 <nav aria-label="Footer" class="md-footer__inner md-grid">
-<a aria-label="Previous: MCP Server-Github" class="md-footer__link md-footer__link--prev" href="mcp_server_github.html">
+<a aria-label="Previous: GitHub MCP Server" class="md-footer__link md-footer__link--prev" href="mcp_server_github.html">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
@@ -1224,7 +1241,7 @@
                 Previous
               </span>
 <div class="md-ellipsis">
-                MCP Server-Github
+                GitHub MCP Server
               </div>
 </div>
 </a>
@@ -1262,5 +1279,8 @@
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
 <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>
