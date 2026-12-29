@@ -42,7 +42,9 @@ jobs:
 
       # 변경된 mkdocs.yml 사용
       - name: Build site (MkDocs)
-        run: mkdocs build --config-file mkdocs.yml
+        run: |
+          mkdocs build --config-file mkdocs.yml
+          python scripts/make_html_site.py site mkdocs-site.html
 
       # 변경된 mkdocs.yml 사용        
       - name: Deploy to GitHub Pages
@@ -61,7 +63,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
-          files: 
+          files: mkdocs-site.html
           body: |
             🚀 AI Agent with MCP Release
             ------------------------------------------

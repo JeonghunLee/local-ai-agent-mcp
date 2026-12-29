@@ -23,6 +23,21 @@
             "problemMatcher": []
         },
         {
+            "label": "Mkdocs: One HTML File",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": [
+                "scripts/make_html_site.py",
+                "site",
+                "mkdocs-site.html"
+            ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "dependsOn": "Mkdocs: Build",
+            "problemMatcher": []
+        },
+        {
             "label": "Mkdocs: Check Documents",
             "type": "process",
             "command": "${workspaceFolder}/.venv/bin/python",
