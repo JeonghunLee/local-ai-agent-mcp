@@ -44,7 +44,7 @@ Agent 역할은 고정되어 있으며 아래 순서로 실행된다.
 
 ### Docs Rules
 
-- `docs/` 페이지 추가·수정 시 [RULE_MKDOCS.md](RULE_MKDOCS.md) 준수 (작업 전 읽기)
+- `docs/` 페이지 추가·수정 시 [docs/SKILL.md](docs/SKILL.md) 준수 (작업 전 전체 읽기, skill `write-docs`) 후 `python scripts/check_docs.py`로 확인
 - `README.md`: GitHub에서 쉽게 보기 위한 요약 — 짧게 유지, GitHub에서 렌더링되는 문법만 사용 (`!!!`, `???`, `===` 금지), 상세 내용은 `docs/` 링크
 - 제목(#, ##, ###): 영어로 유지
 - 본문: 한국어
@@ -54,6 +54,14 @@ Agent 역할은 고정되어 있으며 아래 순서로 실행된다.
 - 다이어그램은 Mermaid로 작성
 - 이미지는 `docs/imgs/`에 보관, 파일명: `소문자_00.png`
 - 새 파일 생성 후 상위 인덱스에 링크 추가
+
+### Skills
+
+| Skill | 언제 읽는가 | File |
+|-------|------------|------|
+| `write-docs` | `docs/` 페이지 추가 · 수정 · 이름 변경 전 | [docs/SKILL.md](docs/SKILL.md) |
+
+- 연결 파일: `.claude/skills/write-docs/SKILL.md`, `.agents/skills/write-docs/SKILL.md` (내용은 `docs/SKILL.md`에만 작성)
 
 ### Install Rules
 

@@ -16,7 +16,7 @@ flowchart LR
     CLAUDE["Claude Code"] --> CLAUDEMD["CLAUDE.md"]
     CLAUDEMD -->|"imports"| AGENTS["AGENTS.md <br/> main rules"]
     CODEX["Codex"] --> AGENTS
-    AGENTS -->|"links"| RULE["RULE_MKDOCS.md"]
+    AGENTS -->|"links"| RULE["docs/SKILL.md"]
     RULE -->|"applies to"| DOCS["docs/"]
 
     classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
@@ -31,7 +31,7 @@ flowchart LR
 |------|------|
 | [AGENTS.md](AGENTS.md) | Main rules shared by all agents; change rules here |
 | [CLAUDE.md](CLAUDE.md) | Imports `AGENTS.md` for Claude Code; do not add rules |
-| [RULE_MKDOCS.md](RULE_MKDOCS.md) | Writing rules for pages under `docs/` |
+| [docs/SKILL.md](docs/SKILL.md) | Writing rules for pages under `docs/` |
 
 ## Setup Python Envs
 

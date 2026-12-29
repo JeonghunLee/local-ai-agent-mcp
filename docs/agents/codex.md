@@ -1,6 +1,10 @@
-# Agent: Codex
+# Codex
 
 <br/>
+
+!!! abstract "Codex"
+    Codex Agent의 용도, Model, 설정, 인증 방법 정리.
+    [Claude](claude.md) · [Ollama](ollama.md) · [System Design](../architecture/system-design.md)
 
 ## Purpose
 

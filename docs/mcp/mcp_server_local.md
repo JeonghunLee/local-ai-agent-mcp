@@ -18,8 +18,8 @@ Current repository design:
 
 - one shared Local MCP core
 - two entrypoints
-  - `mcp.server_local_direct.server`
-  - `mcp.server_local_runner.server`
+    - `mcp.server_local_direct.server`
+    - `mcp.server_local_runner.server`
 
 Shared runtime and tool definitions are under `mcp/server_local/`.
 
@@ -103,10 +103,12 @@ flowchart TD
     Gateway --> DirectMCP --> Runtime --> SharedTools --> Result
     Result -->|tool result| Gateway --> Agent
 
-    classDef config fill:#d0ebff,stroke:#1971c2,stroke-width:3px,color:#000;
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class Config config;
-    class SharedTools sharedTools;
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Agent,Config entry
+    class Result result
+    class SharedTools focus
 ```
 
 !!! tip "Extending the Local MCP Configuration"
@@ -167,7 +169,7 @@ Current server entry:
 
 ---
 
-### Flow
+### Direct Flow
 
 <br/>
 
@@ -176,6 +178,13 @@ flowchart TD
     A["VS Code MCP Gateway"] --> B["mcp-server-local-direct"]
     B --> C["Local tools"]
     C --> D["log files + tool result payload"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class D result
+    class B focus
 ```
 
 <br/>
@@ -216,20 +225,28 @@ Important points:
 
 ---
 
-### Flow
+### Runner Flow
 
 <br/>
 
 ```mermaid
 flowchart TD
-    A["GitHub Issue<br/>Test Request"] --> B["GitHub Actions"]
-    B --> D["Self-hosted Runner<br/>[self-hosted, local-dev]"]
-    D --> E["Python bridge<br/>mcp.scripts.run_test_request"]
-    E --> F["mcp-server-local-runner"]
-    F --> G["selected tools"]
-    G --> I["results/logs/mcp/server_local<br/>results/*.json"]
-    I --> C["Result Bridge<br/>mcp.scripts.make_test_result"]
-    C --> S["actions/github-script"]
+    A["GitHub Issue<br/>Test Request"] --> B
+
+    subgraph Actions["GitHub Actions"]
+        B["Workflow<br/>test_request_local.yaml"]
+        S["actions/github-script"]
+    end
+
+    subgraph Runner["Self-hosted Runner: local-dev"]
+        E["Python bridge<br/>mcp.scripts.run_test_request"] --> F["mcp-server-local-runner"]
+        F --> G["selected tools"]
+        G --> I["results/logs/mcp/server_local<br/>results/*.json"]
+        I --> C["Result Bridge<br/>mcp.scripts.make_test_result"]
+    end
+
+    B --> Runner
+    C --> S
     S --> H["Comment result on issue"]
 
     classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
@@ -238,6 +255,8 @@ flowchart TD
     class A entry
     class I,H result
     class F focus
+    style Actions fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Runner fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
 ```
 
 <br/>
@@ -299,9 +318,9 @@ Current template fields:
 - `Target Runner`
 - `Branch / Tag / Commit`
 - category checklist
-  - `Setup Tools Checklist`
-  - `Test Tools Checklist`
-  - `Log Tools Checklist`
+    - `Setup Tools Checklist`
+    - `Test Tools Checklist`
+    - `Log Tools Checklist`
 
 Reference:
 
@@ -339,10 +358,10 @@ Execution model:
 - `call_local_mcp()` starts `python -m <server module>` as a subprocess
 - JSON-RPC requests are sent over `stdin`
 - request order:
-  - `initialize`
-  - `notifications/initialized`
-  - `tools/list`
-  - `tools/call`
+    - `initialize`
+    - `notifications/initialized`
+    - `tools/list`
+    - `tools/call`
 - `stdout` is parsed to build the result JSON and Issue comment payload
 
 Practical runner flow:
@@ -367,6 +386,13 @@ flowchart TD
     G --> H["tool execution result"]
     H --> I["results/Github-ISSUE-TR-<issue_number>.json"]
     H --> J["GitHub Issue comment payload"]
+
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class A entry
+    class H,I,J result
+    class C focus
 ```
 
 <br/>
@@ -493,9 +519,9 @@ Current position:
 <br/>
 
 - [MCP Gateway](mcp_gateway.md)
-- [MCP Server-GitHub](mcp_server_github.md)
+- [GitHub MCP Server](mcp_server_github.md)
 - [GitHub Templates](../envs/github_templates.md)
-- [GitHub Self Hosted Runner](../envs/github_self_hosted_runner.md)
+- [GitHub Self-hosted Runner](../envs/github_self_hosted_runner.md)
 - `.github/ISSUE_TEMPLATE/test_request_direct.yml`
 - `.github/ISSUE_TEMPLATE/test_request_runner.yml`
 

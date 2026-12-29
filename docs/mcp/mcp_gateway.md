@@ -4,7 +4,7 @@
 
 !!! abstract "MCP Gateway"
     GitHub Issue와 AI Agent 두 Trigger의 MCP 연결 경로와 Tool routing 정리.
-    [MCP Server-Local](mcp_server_local.md) · [MCP Server-GitHub](mcp_server_github.md)
+    [Local MCP Server](mcp_server_local.md) · [GitHub MCP Server](mcp_server_github.md)
 
 ## Overview
 
@@ -13,15 +13,15 @@
 The MCP-based system has two trigger paths.
 
 1. **GitHub Issue Trigger**
-   - A GitHub Issue requests CT execution.
-   - The Issue label selects the GitHub Self-hosted Runner
+    - A GitHub Issue requests CT execution.
+    - The Issue label selects the GitHub Self-hosted Runner
      or Jenkins automation path.
-   - The shared Python Bridge calls `mcp-server-local-runner`
+    - The shared Python Bridge calls `mcp-server-local-runner`
      or `mcp-server-local-direct`.
 2. **AI Agent Trigger**
-   - An AI Agent requests a tool through the VS Code
+    - An AI Agent requests a tool through the VS Code
      MCP Gateway.
-   - The Gateway discovers and routes tools to the Local
+    - The Gateway discovers and routes tools to the Local
      MCP Server or GitHub MCP Server.
 
 ```mermaid
@@ -70,8 +70,15 @@ flowchart TD
     TestResult -->|Issue execution result| ResultBridge --> IssueComment
     TestResult -->|AI Agent tool result| ResultGateway
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue,AgentRequest entry
+    class IssueComment,AgentResult,TestResult result
+    class SharedTools focus
+    style IssueTrigger fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style AgentTrigger fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
+    style LocalMCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
 ```
 
 !!! note "Trigger Boundary"
@@ -217,13 +224,13 @@ Current source execution paths:
 <br/>
 
 - Reference model
-  - Main AI, Sub AI, Local AI role split
+    - Main AI, Sub AI, Local AI role split
 - Practical model
-  - one Remote AI Agent can cover Main AI + Sub AI together
-  - Local AI is optional
+    - one Remote AI Agent can cover Main AI + Sub AI together
+    - Local AI is optional
 - Interpretation
-  - role split is a documentation model
-  - runtime deployment can use 1, 2, or 3 agents
+    - role split is a documentation model
+    - runtime deployment can use 1, 2, or 3 agents
 
 <br/>
 
@@ -236,8 +243,8 @@ Current source execution paths:
 | Component | Location | Role |
 |------|------|------|
 | VS Code MCP Gateway | VS Code internal | MCP Server connection, tool discovery, tool routing |
-| [MCP Server-Local](mcp_server_local.md) | Local | `check_version`, `setup_python`, `build_tool`, `flash_tool`, `test_ping_*`, `get_serial_log`, `log_analyzer`, `log_snapshot` |
-| [MCP Server-GitHub](mcp_server_github.md) | Local Process + Remote GitHub API | `pr_*`, `issue_*`, `repo_*`, `workflow_*` |
+| [Local MCP Server](mcp_server_local.md) | Local | `check_version`, `setup_python`, `build_tool`, `flash_tool`, `test_ping_*`, `get_serial_log`, `log_analyzer`, `log_snapshot` |
+| [GitHub MCP Server](mcp_server_github.md) | Local Process + Remote GitHub API | `pr_*`, `issue_*`, `repo_*`, `workflow_*` |
 
 <br/>
 
@@ -313,14 +320,14 @@ sequenceDiagram
 <br/>
 
 - covered
-  - MCP Server connection
-  - tool discovery
-  - tool call routing
+    - MCP Server connection
+    - tool discovery
+    - tool call routing
 - not covered
-  - GitHub event webhook receive
-  - result polling
-  - automatic result analysis chaining
-  - automatic final report posting
+    - GitHub event webhook receive
+    - result polling
+    - automatic result analysis chaining
+    - automatic final report posting
 
 <br/>
 
@@ -383,9 +390,9 @@ GitHub Issue
 Notes:
 
 - `test-request-runner`
-  - GitHub Actions + self-hosted runner path
+    - GitHub Actions + self-hosted runner path
 - `test-request-direct`
-  - Jenkins direct execution path
+    - Jenkins direct execution path
 - both paths are outside the VS Code internal gateway scope
 
 <br/>
@@ -396,8 +403,8 @@ Notes:
 
 <br/>
 
-- [MCP Server-Local](mcp_server_local.md)
-- [MCP Server-GitHub](mcp_server_github.md)
+- [Local MCP Server](mcp_server_local.md)
+- [GitHub MCP Server](mcp_server_github.md)
 - [System Design](../architecture/system-design.md)
 
 <br/>

@@ -1,6 +1,10 @@
-# Self-hosted Runner
+# GitHub Self-hosted Runner
 
 <br/>
+
+!!! abstract "GitHub Self-hosted Runner"
+    GitHub Actions의 Test를 내 PC에서 실행하는 Runner의 설치와 설정 정리.
+    [GitHub Templates](github_templates.md) · [Automation Design](../architecture/automation-design.md)
 
 ## References
 
@@ -31,9 +35,9 @@ Key points:
 Interpretation:
 
 - document view
-  - `Target Runner` = execution node responsible for the TEST request
+    - `Target Runner` = execution node responsible for the TEST request
 - GitHub Actions view
-  - `self-hosted runner` = execution node that receives the job from GitHub
+    - `self-hosted runner` = execution node that receives the job from GitHub
 
 <br/>
 
@@ -384,11 +388,11 @@ A self-hosted runner is not the same thing as an MCP Server.
 Roles:
 
 - Runner or Worker
-  - execution environment for the TEST request
+    - execution environment for the TEST request
 - Local MCP Server
-  - tool interface exposed in the execution environment
+    - tool interface exposed in the execution environment
 - GitHub MCP Server
-  - interface for Issue, comment, and status operations on GitHub
+    - interface for Issue, comment, and status operations on GitHub
 
 Practical flow:
 
@@ -412,9 +416,9 @@ GitHub Issue
 In this repository, the safest interpretation is:
 
 - now
-  - `Target Runner` is a logical execution node name
+    - `Target Runner` is a logical execution node name
 - later
-  - it can map 1:1 to a GitHub Actions self-hosted runner label
+    - it can map 1:1 to a GitHub Actions self-hosted runner label
 
 For a local machine, a stable label such as `local-dev` is the simplest operating model.
 
@@ -427,8 +431,8 @@ For a local machine, a stable label such as `local-dev` is the simplest operatin
 <br/>
 
 - [GitHub Templates](github_templates.md)
-- [MCP Server-Local](../mcp/mcp_server_local.md)
-- [MCP Server-GitHub](../mcp/mcp_server_github.md)
+- [Local MCP Server](../mcp/mcp_server_local.md)
+- [GitHub MCP Server](../mcp/mcp_server_github.md)
 
 <br/>
 

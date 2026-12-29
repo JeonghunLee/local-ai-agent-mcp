@@ -4,7 +4,7 @@
 
 !!! abstract "Automation Design"
     GitHub Actions Runner와 Jenkins 기반 CT 자동화 흐름 정리.
-    [System Design](system-design.md) · [MCP Server-Local](../mcp/mcp_server_local.md)
+    [System Design](system-design.md) · [Local MCP Server](../mcp/mcp_server_local.md)
 
 ## Scope
 
@@ -124,8 +124,14 @@ flowchart TD
     Result --> Artifact
     Result --> ResultBridge --> Comment
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue entry
+    class Result,Artifact,Comment result
+    class SharedTools focus
+    style Bridge fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style MCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
 ```
 
 Source behavior:
@@ -200,8 +206,14 @@ flowchart TD
     Result --> Artifact
     Result --> ResultBridge --> Comment
 
-    classDef sharedTools fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#000;
-    class SharedTools sharedTools;
+    classDef entry fill:#1c7ed633,stroke:#1c7ed6,stroke-width:2px
+    classDef result fill:#2f9e4433,stroke:#2f9e44,stroke-width:2px
+    classDef focus fill:#f08c0033,stroke:#f08c00,stroke-width:4px,font-weight:bold
+    class Issue entry
+    class Result,Artifact,Comment result
+    class SharedTools focus
+    style Bridge fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style MCP fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
 ```
 
 Source behavior:
@@ -298,12 +310,12 @@ The bridge does not replace the MCP Server. It selects an MCP Server, calls its 
 The two entrypoints share the same implementation:
 
 - `mcp/server_local/runtime.py`
-  - MCP stdio transport
-  - `initialize`, `tools/list`, and `tools/call`
-  - server and per-tool logging
+    - MCP stdio transport
+    - `initialize`, `tools/list`, and `tools/call`
+    - server and per-tool logging
 - `mcp/server_local/toolsets.py`
-  - common tool catalog and handlers
-  - Setup, Test, and Log tool execution
+    - common tool catalog and handlers
+    - Setup, Test, and Log tool execution
 
 !!! success "Shared TEST Tool Extension"
     * Setup, Test, and Log tools are defined once in
@@ -371,8 +383,8 @@ TEST request
 
 - [System Design](system-design.md)
 - [MCP Gateway](../mcp/mcp_gateway.md)
-- [MCP Server-Local](../mcp/mcp_server_local.md)
-- [MCP Server-GitHub](../mcp/mcp_server_github.md)
+- [Local MCP Server](../mcp/mcp_server_local.md)
+- [GitHub MCP Server](../mcp/mcp_server_github.md)
 - [GitHub Templates](../envs/github_templates.md)
 - [GitHub Self-hosted Runner](../envs/github_self_hosted_runner.md)
 

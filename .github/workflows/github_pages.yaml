@@ -37,6 +37,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
          
+      - name: Check the documents
+        run: python scripts/check_docs.py
+
       # 변경된 mkdocs.yml 사용
       - name: Build site (MkDocs)
         run: mkdocs build --config-file mkdocs.yml

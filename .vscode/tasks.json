@@ -23,6 +23,18 @@
             "problemMatcher": []
         },
         {
+            "label": "Mkdocs: Check Documents",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": [
+                "scripts/check_docs.py"
+            ],
+            "windows": {
+                "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Mkdocs: Serve Local 8000",
             "type": "process",
             "command": "${workspaceFolder}/.venv/bin/python",

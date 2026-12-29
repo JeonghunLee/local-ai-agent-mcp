@@ -1,8 +1,8 @@
-# Agent: Claude
+# Claude
 
 <br/>
 
-!!! abstract "Agent: Claude"
+!!! abstract "Claude"
     Claude Agent의 용도, Model, 설정, 인증 방법 정리.
     [Codex](codex.md) · [Ollama](ollama.md) · [System Design](../architecture/system-design.md)
 

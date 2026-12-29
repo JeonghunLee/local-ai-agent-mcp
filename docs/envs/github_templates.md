@@ -2,6 +2,10 @@
 
 <br/>
 
+!!! abstract "GitHub Templates"
+    Issue와 Pull Request Template, 그리고 Issue로 시작하는 Test 자동화 정리.
+    [GitHub Self-hosted Runner](github_self_hosted_runner.md) · [Automation Design](../architecture/automation-design.md)
+
 ## Overview
 
 <br/>
@@ -85,7 +89,7 @@ Notes:
 
 ---
 
-### Purpose
+#### Purpose
 
 <br/>
 
@@ -97,7 +101,7 @@ Notes:
 
 ---
 
-### Files
+#### Files
 
 <br/>
 
@@ -108,7 +112,7 @@ Notes:
 
 ---
 
-### Shared Fields
+#### Shared Fields
 
 <br/>
 
@@ -139,7 +143,7 @@ Notes:
 
 ---
 
-### Examples
+#### Examples
 
 <br/>
 
@@ -189,97 +193,55 @@ Direct example notes:
 
 ---
 
-## Runner Automation
+## Execution Paths
 
 <br/>
 
----
+실행 경로 선택:
 
-### Flow
+=== "Runner Automation"
 
-<br/>
+    ```text
+    GitHub Issue
+      -> label: test-request-runner
+      -> GitHub Actions
+      -> self-hosted runner
+      -> mcp.scripts.run_test_request
+      -> mcp-server-local-runner
+      -> results JSON + logs
+      -> issue comment
+    ```
 
-```text
-GitHub Issue
-  -> label: test-request-runner
-  -> GitHub Actions
-  -> self-hosted runner
-  -> mcp.scripts.run_test_request
-  -> mcp-server-local-runner
-  -> results JSON + logs
-  -> issue comment
-```
+    - GitHub Actions driven
+    - self-hosted runner required
+    - artifact upload included
+    - result comment generation included
 
-<br/>
+    Files:
 
----
+    - `.github/workflows/test_request_local.yaml`
+    - `.github/ISSUE_TEMPLATE/test_request_runner.yml`
 
-### Related Files
+=== "Direct Execution"
 
-<br/>
+    ```text
+    GitHub Issue
+      -> label: test-request-direct
+      -> Jenkins or AI Agent
+      -> mcp.scripts.run_test_request
+      -> mcp-server-local-direct
+      -> results JSON + logs
+      -> issue comment
+    ```
 
-- `.github/workflows/test_request_local.yaml`
-- `.github/ISSUE_TEMPLATE/test_request_runner.yml`
+    - direct MCP mode
+    - execution owner selected by `Target Runner`
+    - GitHub Actions workflow is not the main engine in this path
 
-<br/>
+    Files:
 
----
-
-### Characteristics
-
-<br/>
-
-- GitHub Actions driven
-- self-hosted runner required
-- artifact upload included
-- result comment generation included
-
-<br/>
-
----
-
-## Direct Execution
-
-<br/>
-
----
-
-### Flow
-
-<br/>
-
-```text
-GitHub Issue
-  -> label: test-request-direct
-  -> Jenkins or AI Agent
-  -> mcp.scripts.run_test_request
-  -> mcp-server-local-direct
-  -> results JSON + logs
-  -> issue comment
-```
-
-<br/>
-
----
-
-### Related Files
-
-<br/>
-
-- `.github/ISSUE_TEMPLATE/test_request_direct.yml`
-- `Jenkinsfile`
-
-<br/>
-
----
-
-### Characteristics
-
-<br/>
-
-- direct MCP mode
-- execution owner selected by `Target Runner`
-- GitHub Actions workflow is not the main engine in this path
+    - `.github/ISSUE_TEMPLATE/test_request_direct.yml`
+    - `Jenkinsfile`
 
 <br/>
 
@@ -322,7 +284,7 @@ Notes:
 
 ---
 
-### Runner Template Examples
+#### Runner Template Examples
 
 <br/>
 
@@ -332,7 +294,7 @@ Notes:
 
 ---
 
-### Direct Template Examples
+#### Direct Template Examples
 
 <br/>
 
@@ -346,7 +308,7 @@ Notes:
 
 Reference:
 
-- [GitHub Self Hosted Runner](github_self_hosted_runner.md)
+- [GitHub Self-hosted Runner](github_self_hosted_runner.md)
 
 <br/>
 
@@ -356,40 +318,15 @@ Reference:
 
 <br/>
 
----
+상황에 맞는 Template 선택:
 
-### Use Bug Report When
+| Template | Use it when |
+|------|------|
+| Bug Report | a defect needs reproduction and tracking |
+| Feature Request | a change proposal or feature idea is needed |
+| **TEST Request** | a specific ref needs execution, logs and JSON output are needed, and the execution trace must remain on GitHub |
 
-<br/>
-
-- a defect needs reproduction and tracking
-
-<br/>
-
----
-
-### Use Feature Request When
-
-<br/>
-
-- a change proposal or feature idea is needed
-
-<br/>
-
----
-
-### Use TEST Request When
-
-<br/>
-
-- a specific ref needs execution
-- logs and JSON output are needed
-- execution trace must remain on GitHub
-
-Key point:
-
-- TEST Request is an execution request
-- Pull Request is a code change request
+A TEST Request is an execution request. A Pull Request is a code change request.
 
 <br/>
 
@@ -483,9 +420,9 @@ Notes:
 
 <br/>
 
-- [GitHub Self Hosted Runner](github_self_hosted_runner.md)
-- [MCP Server-Local](../mcp/mcp_server_local.md)
-- [MCP Server-GitHub](../mcp/mcp_server_github.md)
+- [GitHub Self-hosted Runner](github_self_hosted_runner.md)
+- [Local MCP Server](../mcp/mcp_server_local.md)
+- [GitHub MCP Server](../mcp/mcp_server_github.md)
 - [MCP Gateway](../mcp/mcp_gateway.md)
 - [System Design](../architecture/system-design.md)
 
