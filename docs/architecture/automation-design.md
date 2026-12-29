@@ -310,12 +310,12 @@ The bridge does not replace the MCP Server. It selects an MCP Server, calls its 
 The two entrypoints share the same implementation:
 
 - `mcp/server_local/runtime.py`
-  - MCP stdio transport
-  - `initialize`, `tools/list`, and `tools/call`
-  - server and per-tool logging
+    - MCP stdio transport
+    - `initialize`, `tools/list`, and `tools/call`
+    - server and per-tool logging
 - `mcp/server_local/toolsets.py`
-  - common tool catalog and handlers
-  - Setup, Test, and Log tool execution
+    - common tool catalog and handlers
+    - Setup, Test, and Log tool execution
 
 !!! success "Shared TEST Tool Extension"
     * Setup, Test, and Log tools are defined once in

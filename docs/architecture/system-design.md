@@ -85,9 +85,9 @@ Examples:
 <br/>
 
 - baseline
-  - one Remote AI Agent
+    - one Remote AI Agent
 - optional extension
-  - add Local AI Agent
+    - add Local AI Agent
 
 <br/>
 

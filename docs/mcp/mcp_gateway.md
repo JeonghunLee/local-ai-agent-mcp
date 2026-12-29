@@ -13,15 +13,15 @@
 The MCP-based system has two trigger paths.
 
 1. **GitHub Issue Trigger**
-   - A GitHub Issue requests CT execution.
-   - The Issue label selects the GitHub Self-hosted Runner
+    - A GitHub Issue requests CT execution.
+    - The Issue label selects the GitHub Self-hosted Runner
      or Jenkins automation path.
-   - The shared Python Bridge calls `mcp-server-local-runner`
+    - The shared Python Bridge calls `mcp-server-local-runner`
      or `mcp-server-local-direct`.
 2. **AI Agent Trigger**
-   - An AI Agent requests a tool through the VS Code
+    - An AI Agent requests a tool through the VS Code
      MCP Gateway.
-   - The Gateway discovers and routes tools to the Local
+    - The Gateway discovers and routes tools to the Local
      MCP Server or GitHub MCP Server.
 
 ```mermaid
@@ -224,13 +224,13 @@ Current source execution paths:
 <br/>
 
 - Reference model
-  - Main AI, Sub AI, Local AI role split
+    - Main AI, Sub AI, Local AI role split
 - Practical model
-  - one Remote AI Agent can cover Main AI + Sub AI together
-  - Local AI is optional
+    - one Remote AI Agent can cover Main AI + Sub AI together
+    - Local AI is optional
 - Interpretation
-  - role split is a documentation model
-  - runtime deployment can use 1, 2, or 3 agents
+    - role split is a documentation model
+    - runtime deployment can use 1, 2, or 3 agents
 
 <br/>
 
@@ -320,14 +320,14 @@ sequenceDiagram
 <br/>
 
 - covered
-  - MCP Server connection
-  - tool discovery
-  - tool call routing
+    - MCP Server connection
+    - tool discovery
+    - tool call routing
 - not covered
-  - GitHub event webhook receive
-  - result polling
-  - automatic result analysis chaining
-  - automatic final report posting
+    - GitHub event webhook receive
+    - result polling
+    - automatic result analysis chaining
+    - automatic final report posting
 
 <br/>
 
@@ -390,9 +390,9 @@ GitHub Issue
 Notes:
 
 - `test-request-runner`
-  - GitHub Actions + self-hosted runner path
+    - GitHub Actions + self-hosted runner path
 - `test-request-direct`
-  - Jenkins direct execution path
+    - Jenkins direct execution path
 - both paths are outside the VS Code internal gateway scope
 
 <br/>

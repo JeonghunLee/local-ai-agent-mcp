@@ -249,13 +249,13 @@ Operationally, this is the GitHub control plane.
 Current separation:
 
 - GitHub MCP Server
-  - GitHub state lookup
-  - Issue, comment, review, and Actions result lookup and update
+    - GitHub state lookup
+    - Issue, comment, review, and Actions result lookup and update
 - Local MCP Server
-  - local tool execution such as `build_tool`, `flash_tool`, and `log_analyzer`
-  - log files and result JSON output
+    - local tool execution such as `build_tool`, `flash_tool`, and `log_analyzer`
+    - log files and result JSON output
 - GitHub Actions
-  - bridge between Issue events and Local MCP execution
+    - bridge between Issue events and Local MCP execution
 
 This distinction matters because even if GitHub MCP Server is available inside the IDE, Issue-based local TEST execution still depends on the workflow runner path.
 

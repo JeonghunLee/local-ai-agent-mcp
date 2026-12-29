@@ -18,8 +18,8 @@ Current repository design:
 
 - one shared Local MCP core
 - two entrypoints
-  - `mcp.server_local_direct.server`
-  - `mcp.server_local_runner.server`
+    - `mcp.server_local_direct.server`
+    - `mcp.server_local_runner.server`
 
 Shared runtime and tool definitions are under `mcp/server_local/`.
 
@@ -318,9 +318,9 @@ Current template fields:
 - `Target Runner`
 - `Branch / Tag / Commit`
 - category checklist
-  - `Setup Tools Checklist`
-  - `Test Tools Checklist`
-  - `Log Tools Checklist`
+    - `Setup Tools Checklist`
+    - `Test Tools Checklist`
+    - `Log Tools Checklist`
 
 Reference:
 
@@ -358,10 +358,10 @@ Execution model:
 - `call_local_mcp()` starts `python -m <server module>` as a subprocess
 - JSON-RPC requests are sent over `stdin`
 - request order:
-  - `initialize`
-  - `notifications/initialized`
-  - `tools/list`
-  - `tools/call`
+    - `initialize`
+    - `notifications/initialized`
+    - `tools/list`
+    - `tools/call`
 - `stdout` is parsed to build the result JSON and Issue comment payload
 
 Practical runner flow:
