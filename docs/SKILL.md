@@ -160,6 +160,8 @@ Every screen capture needs all of this:
 |---|---|
 | Always give a short title in quotes | The title is what readers scan |
 | Keep each box to one topic | Several small boxes read better than one long box |
+| **Begin the title of a box with what it is about**, then `:` and the message: `!!! warning "Size of the model: only 6 GB was tried"`. Fixed titles such as "Next", "Terms", and "How to read the picture" stay | The title alone tells the reader where to look, also when the box is closed |
+| **Put a box, `!!!` and `???`, directly above what it is about**: the table, the list, or the steps, and below the heading | Below it, nobody reads it. Only the explanation of a picture is below it, and in `docs/tests/` the result comes first |
 | Tables and lists may go inside a box | Indent them by 4 spaces like any other body text |
 | Write a command that the reader types as a ```` ```bash ```` block, not in a sentence or a table | A block has a button to copy it |
 
