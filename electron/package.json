@@ -2,6 +2,7 @@
   "name": "local-ai-agent-mcp-docs",
   "productName": "AI Agent with MCP Docs",
   "version": "0.1.0",
+  "license": "GPL-3.0-only",
   "description": "Desktop viewer for the local-ai-agent-mcp documentation",
   "author": "Jeonghun Lee",
   "private": true,

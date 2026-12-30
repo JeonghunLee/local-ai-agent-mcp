@@ -79,6 +79,7 @@
 5. [MCP Server-Github](mcp/mcp_server_github.md)
 6. Agent documents
 7. Environment documents
+8. [License](license.md): what you may do with this project
 
 <br/>
 
