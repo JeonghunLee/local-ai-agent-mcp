@@ -31,6 +31,7 @@ nav:
       - Overview: mcp/mcp_gateway.md
       - GitHub MCP Server: mcp/mcp_server_github.md
       - Local MCP Server: mcp/mcp_server_local.md
+  - License: license.md
   - Go To My Profile Page: https://jeonghunlee.github.io/project_ai.html#ai-agent-with-mcp   
 # docs/SKILL.md has the rules for the writers, and is not a page
 exclude_docs: |
@@ -163,4 +164,4 @@ extra:
 
 copyright: >
   © 2026 Jeonghun Lee.
-  All rights reserved.
+  Licensed under the <a href="https://github.com/JeonghunLee/local-ai-agent-mcp/blob/main/LICENSE">GNU General Public License v3.0</a>.
